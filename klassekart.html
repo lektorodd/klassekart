@@ -3,48 +3,221 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Klassekart-generator 🪑</title>
+    <title>Klassekartgenerator</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Sans+3:wght@300..700&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
     <style>
-        :root {
-            /* Lektorodd — Retning A «Trio kald» */
-            --lo-cream: #F6F1E6;
-            --lo-surface: #FCFAF4;
-            --lo-subtle: #EFE9DC;
-            --lo-border: #E8E1D2;
-            --lo-border-strong: #D8D2C4;
-            --lo-ink: #1F2933;
-            --lo-ink-strong: #15202B;
-            --lo-muted: #6B6F77;
-            --lo-blue: #2B6CB0;
-            --lo-blue-dark: #1E4B7B;
-            --lo-green: #276749;
-            --lo-green-dark: #1D4D36;
-            --lo-violet: #805AD5;
-            --lo-red: #C53030;
-            --lo-warn: #B7791F;
-            --lo-mint: #98D3B4;
-            --lo-mint-soft: #9FD8BD;
-            --lo-mint-deep: #86C9A6;
-            --lo-tavle: #15202B;
-            --lo-on-dark: #F7F5EF;
-            --font-display: 'Space Grotesk', 'Source Sans 3', sans-serif;
-            --font-sans: 'Source Sans 3', system-ui, -apple-system, sans-serif;
-            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+        /* Lektorodd Fjord: tokenar frå lektorodd-fjord.css (lys og mørk modus). Ikkje endre her. */
+        :root, [data-theme="light"] {
+          --lo-bg: #FFFFFF;
+          --lo-surface: #FFFFFF;
+          --lo-subtle: #EFF3F5;
+          --lo-sand: #F4EFE6;
+          --lo-grid: rgba(15,94,99,0.045);
+          --lo-border: #E2E6E9;
+          --lo-border-strong: #C9CFD3;
+          --lo-ink: #1E2A2E;
+          --lo-ink-strong: #0E1B1F;
+          --lo-muted: #5A6870;
+          --lo-accent: #0F5E63;
+          --lo-accent-hover: #004448;
+          --lo-accent-soft: #E6F4F5;
+          --lo-on-accent: #FFFFFF;
+          --lo-link: #055156;
+          --lo-mark: #FFDBBD;
+          --lo-focus: #0F5E63;
+          --lo-tavle: #0E1F22;
+          --lo-havbla: #1F6FB2;
+          --lo-havbla-soft: #E9F4FF;
+          --lo-tare: #2F7434;
+          --lo-tare-soft: #E8F9E8;
+          --lo-lyng: #8E4C8C;
+          --lo-lyng-soft: #FDECFC;
+          --lo-molte: #E8913A;
+          --lo-molte-text: #9C5800;
+          --lo-molte-soft: #FFF4EA;
+          --lo-tyttebaer: #B8304A;
+          --lo-tyttebaer-soft: #FFEEEE;
+          --lo-blabaer: #4A4AA8;
+          --lo-blabaer-soft: #EEF0FF;
+          --petrol-50: #E6F4F5;
+          --petrol-100: #D4E7E8;
+          --petrol-200: #B3CED0;
+          --petrol-300: #89AEB0;
+          --petrol-400: #54878A;
+          --petrol-500: #0F5E63;
+          --petrol-600: #055156;
+          --petrol-700: #004448;
+          --petrol-800: #00383B;
+          --petrol-900: #002D2F;
+          --havbla-50: #E9F4FF;
+          --havbla-100: #D4E9FF;
+          --havbla-200: #B6D4F2;
+          --havbla-300: #8EB8E1;
+          --havbla-400: #5D95CB;
+          --havbla-500: #1F6FB2;
+          --havbla-600: #115D99;
+          --havbla-700: #014B82;
+          --havbla-800: #003B67;
+          --havbla-900: #002C50;
+          --tare-50: #E8F9E8;
+          --tare-100: #DAEFD9;
+          --tare-200: #BFDDBF;
+          --tare-300: #9CC69C;
+          --tare-400: #70A972;
+          --tare-500: #3F8A44;
+          --tare-600: #2F7434;
+          --tare-700: #1F5F25;
+          --tare-800: #0F4A16;
+          --tare-900: #003809;
+          --lyng-50: #FDECFC;
+          --lyng-100: #F4DEF2;
+          --lyng-200: #E2C4E0;
+          --lyng-300: #CBA2C8;
+          --lyng-400: #AE78AB;
+          --lyng-500: #8E4C8C;
+          --lyng-600: #793E78;
+          --lyng-700: #653064;
+          --lyng-800: #522251;
+          --lyng-900: #411640;
+          --molte-50: #FFF4EA;
+          --molte-100: #FFEBDB;
+          --molte-200: #FFDBBD;
+          --molte-300: #FAC69B;
+          --molte-400: #F2AD70;
+          --molte-500: #E8913A;
+          --molte-600: #C2741F;
+          --molte-700: #9C5800;
+          --molte-800: #744000;
+          --molte-900: #522B00;
+          --tyttebaer-50: #FFEEEE;
+          --tyttebaer-100: #FFDDDE;
+          --tyttebaer-200: #FABEC1;
+          --tyttebaer-300: #EA989F;
+          --tyttebaer-400: #D36975;
+          --tyttebaer-500: #B8304A;
+          --tyttebaer-600: #9F223C;
+          --tyttebaer-700: #86122E;
+          --tyttebaer-800: #6E0121;
+          --tyttebaer-900: #560018;
+          --blabaer-50: #EEF0FF;
+          --blabaer-100: #DDE1FF;
+          --blabaer-200: #C1C7F2;
+          --blabaer-300: #9DA4DE;
+          --blabaer-400: #7379C4;
+          --blabaer-500: #4A4AA8;
+          --blabaer-600: #3E3E93;
+          --blabaer-700: #33327F;
+          --blabaer-800: #28266B;
+          --blabaer-900: #1F1C59;
+          --gra-50: #EFF3F5;
+          --gra-100: #E2E6E9;
+          --gra-200: #C9CFD3;
+          --gra-300: #A9B1B6;
+          --gra-400: #828D94;
+          --gra-500: #5A6870;
+          --gra-600: #4B585F;
+          --gra-700: #3C484E;
+          --gra-800: #2E383E;
+          --gra-900: #222B30;
+          --font-display: 'Figtree', 'Inter', system-ui, sans-serif;
+          --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif;
+          --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+          --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px; --radius-pill: 999px;
+          --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 32px; --space-7: 52px;
+          --grid-pitch: 24px;
+          --shadow-sm: 0 1px 2px rgba(14,27,31,0.06);
+          --shadow-dialog: 0 12px 32px rgba(14,27,31,0.18);
+          --lo-theme: var(--lo-accent);
+          --lo-theme-soft: var(--lo-accent-soft);
+        }
+
+        [data-theme="dark"] {
+          --lo-bg: #0E1F22;
+          --lo-surface: #15292C;
+          --lo-subtle: #1C3337;
+          --lo-sand: #132629;
+          --lo-grid: rgba(255,255,255,0.03);
+          --lo-border: #2A4144;
+          --lo-border-strong: #3A5559;
+          --lo-ink: #E9F0EF;
+          --lo-ink-strong: #FFFFFF;
+          --lo-muted: #A9B1B6;
+          --lo-accent: #89AEB0;
+          --lo-accent-hover: #B3CED0;
+          --lo-accent-soft: #173A3D;
+          --lo-on-accent: #0E1F22;
+          --lo-link: #B3CED0;
+          --lo-mark: #FAC69B;
+          --lo-focus: #B3CED0;
+          --lo-tavle: #081416;
+          --lo-havbla: #8EB8E1;
+          --lo-havbla-soft: #002C50;
+          --lo-tare: #9CC69C;
+          --lo-tare-soft: #003809;
+          --lo-lyng: #CBA2C8;
+          --lo-lyng-soft: #411640;
+          --lo-molte: #F2AD70;
+          --lo-molte-text: #FAC69B;
+          --lo-molte-soft: #522B00;
+          --lo-tyttebaer: #EA989F;
+          --lo-tyttebaer-soft: #560018;
+          --lo-blabaer: #9DA4DE;
+          --lo-blabaer-soft: #1F1C59;
+          --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
+          --shadow-dialog: 0 12px 32px rgba(0,0,0,0.5);
+        }
+
+        @media (prefers-color-scheme: dark) {
+          :root:not([data-theme="light"]) {
+            --lo-bg: #0E1F22;
+            --lo-surface: #15292C;
+            --lo-subtle: #1C3337;
+            --lo-sand: #132629;
+            --lo-grid: rgba(255,255,255,0.03);
+            --lo-border: #2A4144;
+            --lo-border-strong: #3A5559;
+            --lo-ink: #E9F0EF;
+            --lo-ink-strong: #FFFFFF;
+            --lo-muted: #A9B1B6;
+            --lo-accent: #89AEB0;
+            --lo-accent-hover: #B3CED0;
+            --lo-accent-soft: #173A3D;
+            --lo-on-accent: #0E1F22;
+            --lo-link: #B3CED0;
+            --lo-mark: #FAC69B;
+            --lo-focus: #B3CED0;
+            --lo-tavle: #081416;
+            --lo-havbla: #8EB8E1;
+            --lo-havbla-soft: #002C50;
+            --lo-tare: #9CC69C;
+            --lo-tare-soft: #003809;
+            --lo-lyng: #CBA2C8;
+            --lo-lyng-soft: #411640;
+            --lo-molte: #F2AD70;
+            --lo-molte-text: #FAC69B;
+            --lo-molte-soft: #522B00;
+            --lo-tyttebaer: #EA989F;
+            --lo-tyttebaer-soft: #560018;
+            --lo-blabaer: #9DA4DE;
+            --lo-blabaer-soft: #1F1C59;
+          }
+        }
+
+        /* ---------- Klassekart ---------- */
+        /* Fargeskjema for skjemaelement (rullegardiner, avkryssingsboksar) */
+        :root { color-scheme: light; }
+        [data-theme="dark"] { color-scheme: dark; }
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) { color-scheme: dark; }
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { font-size: 17px; }
+        html { font-size: 16px; }
         body {
             font-family: var(--font-sans);
-            background-color: var(--lo-cream);
-            background-image:
-                linear-gradient(rgba(31,41,51,.045) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(31,41,51,.045) 1px, transparent 1px);
-            background-size: 34px 34px;
-            background-attachment: fixed;
+            background-color: var(--lo-bg);
             color: var(--lo-ink);
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
@@ -54,7 +227,9 @@
             min-height: 100vh;
             padding: 1.5rem;
         }
-        ::selection { background: var(--lo-mint); color: var(--lo-ink-strong); }
+        ::selection { background: var(--lo-mark); color: var(--gra-900); }
+        :focus-visible { outline: 2px solid var(--lo-focus); outline-offset: 2px; }
+        code { font-family: var(--font-mono); font-size: 0.9em; background: var(--lo-subtle); padding: 0 0.25em; border-radius: var(--radius-sm); }
 
         .main-container {
             position: relative;
@@ -62,9 +237,8 @@
             max-width: 72rem;
             background-color: var(--lo-surface);
             border: 1px solid var(--lo-border);
-            border-radius: 6px;
-            box-shadow: 0 1px 3px rgba(2, 6, 23, 0.05);
-            padding: 2rem;
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
             margin-bottom: 2rem;
         }
 
@@ -72,34 +246,23 @@
         h1 {
             font-family: var(--font-display);
             font-size: 2.4rem;
-            font-weight: 600;
-            letter-spacing: -0.03em;
-            line-height: 1.08;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
             color: var(--lo-ink-strong);
-        }
-        h1 .mark, .mark {
-            background: linear-gradient(100deg,
-                rgba(152,211,180,0) 1%,
-                var(--lo-mint-soft) 5%,
-                var(--lo-mint-deep) 95%,
-                rgba(152,211,180,0) 99%);
-            padding: 0 .18em;
-            color: inherit;
-            border-radius: 1px;
-            -webkit-box-decoration-break: clone;
-            box-decoration-break: clone;
+            text-wrap: balance;
         }
         header p { margin-top: 0.5rem; color: var(--lo-muted); }
 
         .guide-box {
             margin-bottom: 1.5rem;
-            padding: 1rem;
-            background-color: rgba(43, 108, 176, 0.06);
-            border: 1px solid var(--lo-blue);
-            border-left-width: 4px;
-            border-radius: 5px;
+            padding: var(--space-4);
+            background-color: var(--lo-accent-soft);
+            border: 1px solid var(--lo-border);
+            border-left: 4px solid var(--lo-accent);
+            border-radius: var(--radius-md);
         }
-        .guide-box h2 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; letter-spacing: -0.02em; color: var(--lo-ink-strong); margin-bottom: 0.5rem; }
+        .guide-box h2 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--lo-ink-strong); margin-bottom: 0.5rem; }
         .guide-box ol { list-style-position: inside; list-style-type: decimal; padding-left: 0.5rem; }
         .guide-box li { margin-bottom: 0.25rem; }
 
@@ -107,78 +270,76 @@
         textarea {
             width: 100%;
             padding: 0.75rem;
-            background-color: #fff;
+            background-color: var(--lo-surface);
             color: var(--lo-ink);
             border: 1px solid var(--lo-border-strong);
-            border-radius: 5px;
+            border-radius: var(--radius-md);
             font-family: var(--font-sans);
+            font-size: 1rem;
             resize: vertical;
             min-height: 150px;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
-        textarea:focus {
+        #student-list { border-color: var(--lo-muted); }
+        textarea::placeholder, input::placeholder { color: var(--lo-muted); opacity: 1; }
+        textarea:focus,
+        input[type="number"]:focus, select:focus, input[type="text"]:focus {
             outline: none;
-            border-color: var(--lo-blue);
-            box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.2);
+            border-color: var(--lo-accent);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--lo-focus) 25%, transparent);
         }
 
         button {
             font-family: var(--font-sans);
+            font-size: 0.95rem;
             font-weight: 600;
-            padding: 0.7rem 1.5rem;
-            border-radius: 4px;
+            padding: 0.65rem 1.4rem;
+            border-radius: var(--radius-md);
             border: 1px solid transparent;
             cursor: pointer;
-            transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
         }
-        button:active { transform: scale(0.98); }
-        .btn-primary { background-color: var(--lo-blue); border-color: var(--lo-blue); color: #fff; }
-        .btn-primary:hover { background-color: var(--lo-blue-dark); border-color: var(--lo-blue-dark); }
-        .btn-secondary { background-color: transparent; border-color: var(--lo-border-strong); color: var(--lo-ink-strong); }
+        .btn-primary { background-color: var(--lo-accent); border-color: var(--lo-accent); color: var(--lo-on-accent); }
+        .btn-primary:hover { background-color: var(--lo-accent-hover); border-color: var(--lo-accent-hover); }
+        .btn-secondary { background-color: var(--lo-surface); border-color: var(--lo-border-strong); color: var(--lo-ink-strong); }
         .btn-secondary:hover { background-color: var(--lo-subtle); }
-        .btn-green { background-color: var(--lo-green); border-color: var(--lo-green); color: #fff; }
-        .btn-green:hover { background-color: var(--lo-green-dark); border-color: var(--lo-green-dark); }
-
-        #restart-button {
-            position: absolute;
-            top: 1.5rem;
-            right: 1.5rem;
-            background-color: transparent;
-            border: none;
-            color: var(--lo-muted);
-            padding: 0.5rem;
-            border-radius: 50%;
-        }
-        #restart-button:hover { background-color: var(--lo-subtle); color: var(--lo-ink-strong); }
+        .btn-secondary:disabled { opacity: .45; cursor: default; }
+        .btn-secondary:disabled:hover { background-color: var(--lo-surface); }
+        /* «Lagre»: sekundærknapp, men lett å finne */
+        .btn-save { color: var(--lo-accent); }
 
         .input-tabs {
             display: flex;
             margin-bottom: 1.5rem;
-            border-radius: 5px;
+            border-radius: var(--radius-md);
             overflow: hidden;
             border: 1px solid var(--lo-border-strong);
         }
         .input-tab {
             flex: 1;
-            padding: 0.75rem 1rem;
+            padding: 0.7rem 1rem;
             background-color: var(--lo-surface);
             color: var(--lo-muted);
-            font-weight: 600;
             font-size: 0.9rem;
             border: none;
             border-radius: 0;
-            cursor: pointer;
-            transition: background-color 0.2s, color 0.2s;
         }
         .input-tab:not(:last-child) { border-right: 1px solid var(--lo-border-strong); }
         .input-tab:hover { background-color: var(--lo-subtle); color: var(--lo-ink-strong); }
-        .input-tab.active { background-color: var(--lo-blue); color: white; }
+        .input-tab:focus-visible { outline-offset: -3px; }
+
+        /* Aktiv fane, romtype og modus: petrol, men roleg (primærknappen er den einaste fylte) */
+        .input-tab.active, .preset-btn.active, .seg-btn.active {
+            background-color: var(--lo-accent-soft);
+            color: var(--lo-accent);
+            box-shadow: inset 0 0 0 2px var(--lo-accent);
+        }
 
         /* Steg 2: kontrollpanel */
         .panel {
-            background-color: var(--lo-cream);
+            background-color: var(--lo-surface);
             border: 1px solid var(--lo-border);
-            border-radius: 5px;
+            border-radius: var(--radius-md);
             margin-bottom: 0.6rem;
         }
         .panel > summary {
@@ -189,7 +350,7 @@
             padding: 0.7rem 1rem;
             cursor: pointer;
             list-style: none;
-            border-radius: 5px;
+            border-radius: var(--radius-md);
             transition: background-color 0.15s;
         }
         .panel > summary::-webkit-details-marker { display: none; }
@@ -206,21 +367,23 @@
             align-self: center;
         }
         .panel[open] > summary::before { transform: rotate(90deg); }
-        .panel[open] > summary { border-bottom: 1px solid var(--lo-border); border-radius: 5px 5px 0 0; }
+        .panel[open] > summary { border-bottom: 1px solid var(--lo-border); border-radius: var(--radius-md) var(--radius-md) 0 0; }
         .panel-title {
             font-family: var(--font-display);
             font-size: 1.05rem;
-            font-weight: 600;
-            letter-spacing: -0.02em;
+            font-weight: 700;
             color: var(--lo-ink-strong);
         }
         .panel-sum {
             font-family: var(--font-mono);
             font-size: 0.78rem;
             color: var(--lo-muted);
+            font-variant-numeric: tabular-nums;
         }
-        .panel-sum .warn { color: var(--lo-warn); font-weight: 600; }
-        .panel-body { padding: 1rem; }
+        .panel-sum .warn { color: var(--lo-molte-text); font-weight: 600; }
+        .panel-body { padding: var(--space-4); }
+        .panel-body > * + * { margin-top: 0.75rem; }
+        .panel-body .hint { margin-bottom: 0; }
         .controls-row {
             display: flex;
             flex-wrap: wrap;
@@ -230,71 +393,88 @@
         .control-item label { font-size: 0.82rem; font-weight: 600; color: var(--lo-muted); margin-bottom: 0.3rem; }
         input[type="number"], select, input[type="text"] {
             padding: 0.5rem;
-            background-color: #fff;
+            background-color: var(--lo-surface);
             color: var(--lo-ink);
             border: 1px solid var(--lo-border-strong);
-            border-radius: 4px;
+            border-radius: var(--radius-md);
             font-family: var(--font-sans);
             font-size: 0.9rem;
         }
-        input[type="number"]:focus, select:focus, input[type="text"]:focus {
-            outline: none;
-            border-color: var(--lo-blue);
-            box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.2);
-        }
-        input[type="number"] { width: 4.5rem; text-align: center; }
+        input[type="number"] { width: 4.5rem; text-align: center; font-variant-numeric: tabular-nums; }
         select { max-width: 14rem; }
         input[type="text"] { width: 100%; }
 
         .preset-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
         .preset-btn {
             padding: 0.5rem 1rem;
-            font-weight: 600;
             font-size: 0.9rem;
             background-color: var(--lo-surface);
             color: var(--lo-ink);
             border: 1px solid var(--lo-border-strong);
         }
         .preset-btn:hover { background-color: var(--lo-subtle); }
-        .preset-btn.active { background-color: var(--lo-blue); border-color: var(--lo-blue); color: white; }
+        .preset-btn.active { border-color: var(--lo-accent); box-shadow: inset 0 0 0 1px var(--lo-accent); }
 
         .hint { font-size: 0.8rem; color: var(--lo-muted); margin-top: 0.5rem; }
-        .seat-count { font-size: 0.85rem; color: var(--lo-muted); font-family: var(--font-mono); }
-        .seat-count strong { color: var(--lo-ink-strong); }
 
         .toggle-row { display: flex; align-items: center; gap: 0.5rem; }
-        .toggle-row input { width: 1.1rem; height: 1.1rem; accent-color: var(--lo-blue); }
-        .toggle-row label { margin: 0; font-size: 0.9rem; color: var(--lo-ink); }
+        .toggle-row input { width: 1.1rem; height: 1.1rem; accent-color: var(--lo-accent); }
+        .toggle-row label { margin: 0; font-size: 0.9rem; font-weight: 400; color: var(--lo-ink); }
+        .avoid-row { padding-top: 0.75rem; border-top: 1px solid var(--lo-border); }
 
         /* Reglar */
         .rule-form { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
-        .rule-form select { flex: 1; min-width: 12rem; max-width: 18rem; }
+        .rule-form select { flex: 1; min-width: 10rem; max-width: none; }
         .rule-form button { padding: 0.5rem 1rem; font-size: 0.9rem; }
+        .small-label { font-size: 0.85rem; color: var(--lo-muted); }
+        #rule-search { margin-top: 0; }
         #rule-picker {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
             gap: 0.25rem 0.75rem;
             margin: 0.5rem 0 0.75rem;
             max-height: 190px;
             overflow-y: auto;
             padding: 0.6rem;
-            background: #fff;
+            background: var(--lo-surface);
             border: 1px solid var(--lo-border-strong);
-            border-radius: 4px;
+            border-radius: var(--radius-md);
         }
+        .picker-item { display: flex; align-items: center; gap: 0.45rem; font-size: 0.88rem; }
+        .picker-item input { accent-color: var(--lo-accent); width: 1rem; height: 1rem; flex-shrink: 0; }
+        .picker-item label { margin: 0; font-weight: 400; cursor: pointer; }
+        .rule-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+        .rule-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.25rem 0.35rem 0.25rem 0.75rem;
+            border-radius: var(--radius-pill);
+            font-size: 0.82rem;
+            font-weight: 600;
+            border: 1px solid;
+        }
+        .rule-chip.apart { background-color: var(--lo-subtle); border-color: var(--lo-border-strong); color: var(--lo-ink-strong); }
+        .rule-chip.saman { background-color: var(--lo-tare-soft); border-color: var(--lo-tare); color: var(--lo-tare); }
+        .rule-chip button {
+            background: none; border: none; color: inherit;
+            font-size: 1rem; line-height: 1; padding: 0.1rem 0.4rem; border-radius: var(--radius-pill);
+        }
+        .rule-chip button:hover { background-color: var(--lo-tyttebaer-soft); color: var(--lo-tyttebaer); }
+
         .button-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
 
         /* Elevliste */
         #roster {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
             gap: 0.4rem 0.6rem;
-            max-height: 260px;
+            max-height: min(26rem, 45vh);
             overflow-y: auto;
             padding: 0.6rem;
-            background: #fff;
+            background: var(--lo-surface);
             border: 1px solid var(--lo-border-strong);
-            border-radius: 4px;
+            border-radius: var(--radius-md);
         }
         .roster-item { display: flex; align-items: center; gap: 0.3rem; }
         .roster-item input {
@@ -304,65 +484,29 @@
             font-size: 0.87rem;
             border: 1px solid transparent;
             background: transparent;
-            border-radius: 3px;
+            border-radius: var(--radius-sm);
         }
         .roster-item input:hover { border-color: var(--lo-border); }
-        .roster-item input:focus { border-color: var(--lo-blue); background: #fff; }
+        .roster-item input:focus { border-color: var(--lo-accent); background: var(--lo-surface); }
         .roster-del {
             background: none; border: none; color: var(--lo-muted);
-            font-size: 0.9rem; line-height: 1; padding: 0.25rem; cursor: pointer; border-radius: 3px;
+            font-size: 1rem; line-height: 1; padding: 0.2rem 0.4rem; border-radius: var(--radius-sm);
         }
-        .roster-del:hover { background: rgba(197, 48, 48, 0.1); color: var(--lo-red); }
-        #roster-count { font-weight: 400; }
+        .roster-del:hover { background: var(--lo-tyttebaer-soft); color: var(--lo-tyttebaer); }
 
         #add-student-input {
             flex: 1;
-            min-width: 14rem;
+            min-width: 9rem;
             min-height: 0;
             padding: 0.5rem;
             font-size: 0.9rem;
-            border-radius: 4px;
             resize: vertical;
         }
-
-        .storage-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            align-items: center;
-            margin-top: 1rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--lo-border);
-        }
-        .storage-row input[type="text"] { flex: 1; min-width: 10rem; width: auto; }
-        .storage-row select { flex: 1; min-width: 10rem; }
-        .storage-row button { padding: 0.5rem 0.9rem; font-size: 0.87rem; }
-
-        .picker-item { display: flex; align-items: center; gap: 0.45rem; font-size: 0.88rem; }
-        .picker-item input { accent-color: var(--lo-blue); width: 1rem; height: 1rem; flex-shrink: 0; }
-        .picker-item label { margin: 0; font-weight: 400; cursor: pointer; }
-        .rule-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
-        .rule-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.32rem 0.7rem;
-            border-radius: 999px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            border: 1px solid;
-        }
-        .rule-chip.apart { background-color: rgba(197, 48, 48, 0.07); border-color: var(--lo-red); color: var(--lo-red); }
-        .rule-chip.saman { background-color: rgba(39, 103, 73, 0.08); border-color: var(--lo-green); color: var(--lo-green); }
-        .rule-chip button {
-            background: none; border: none; color: inherit;
-            font-size: 1rem; line-height: 1; padding: 0 0.1rem; cursor: pointer; font-weight: 700;
-        }
+        #custom-rows-input { min-height: 0; font-family: var(--font-mono); }
 
         /* Handlingsknappar */
-        .action-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0; align-items: stretch; }
-        #map-title-input { flex: 1; min-width: 12rem; width: auto; }
-        .action-row .btn-green { flex-grow: 1; }
+        .action-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0 0 0.6rem; align-items: stretch; }
+        .action-row .btn-primary { flex-grow: 1; }
 
         /* Verktøylinje over kartet */
         .map-toolbar {
@@ -373,39 +517,45 @@
             margin-bottom: 0.6rem;
         }
         .map-toolbar .tb-label { font-size: 0.85rem; font-weight: 600; color: var(--lo-muted); }
-        .map-toolbar .hint { margin: 0; flex: 1; min-width: 12rem; }
-        #undo-button { padding: 0.35rem 0.8rem; font-size: 0.85rem; }
-        #undo-button:disabled { opacity: .4; cursor: default; }
-        #undo-button:disabled:hover { background: transparent; }
-        .segmented { display: flex; border: 1px solid var(--lo-border-strong); border-radius: 4px; overflow: hidden; }
+        .map-toolbar .hint { margin: 0; flex: 1 1 100%; min-width: 12rem; }
+        #undo-button, #map-rule-actions button { padding: 0.35rem 0.8rem; font-size: 0.85rem; }
+        #map-rule-actions { display: flex; gap: 0.4rem; }
+        #tavle-actions { display: flex; align-items: center; gap: 0.5rem; }
+        .segmented { display: flex; border: 1px solid var(--lo-border-strong); border-radius: var(--radius-md); overflow: hidden; }
         .seg-btn {
             padding: 0.35rem 0.8rem;
             font-size: 0.85rem;
-            font-weight: 600;
             background: var(--lo-surface);
             color: var(--lo-ink);
             border: none;
             border-radius: 0;
-            cursor: pointer;
         }
         .seg-btn:not(:last-child) { border-right: 1px solid var(--lo-border-strong); }
         .seg-btn:hover { background: var(--lo-subtle); }
-        .seg-btn.active { background: var(--lo-blue); color: #fff; }
+        .seg-btn:focus-visible { outline-offset: -3px; }
 
         /* Kartet */
         #map-outer {
             background-color: var(--lo-subtle);
             border: 1px solid var(--lo-border);
-            border-radius: 6px;
-            padding: 1rem;
+            border-radius: var(--radius-md);
+            padding: 0.75rem;
         }
-        #map-title-display { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; color: var(--lo-ink-strong); margin-bottom: 0.15rem; }
-        #map-date-display { font-size: 0.78rem; color: var(--lo-muted); margin-bottom: 0.75rem; font-family: var(--font-mono); }
+        .map-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1rem; margin-bottom: 0.5rem; }
+        #map-title-display { display: none; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--lo-ink-strong); margin-bottom: 0.15rem; }
+        #map-date-display { font-size: 0.78rem; color: var(--lo-muted); font-family: var(--font-mono); }
+        input.map-title-edit {
+            flex: 1; min-width: 12rem; max-width: 30rem; width: auto;
+            font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em;
+            color: var(--lo-ink-strong); background: transparent; border-color: transparent; padding: 0.1rem 0.35rem; margin-left: -0.35rem;
+        }
+        input.map-title-edit:hover { border-color: var(--lo-border-strong); }
         #map-room {
             position: relative;
             width: 100%;
+            margin: 0 auto;
             border: 3px solid var(--lo-ink-strong);
-            border-radius: 4px;
+            border-radius: var(--radius-sm);
             background-color: var(--lo-surface);
             overflow: hidden;
         }
@@ -416,25 +566,24 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            background-color: #fff;
+            background-color: var(--lo-bg);
             border: 1.5px solid var(--lo-border-strong);
-            border-radius: 4px;
-            box-shadow: 0 1px 2px rgba(2, 6, 23, 0.06);
+            border-radius: var(--radius-sm);
             overflow: hidden;
             cursor: pointer;
             user-select: none;
             transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
             padding: 2px;
             line-height: 1.15;
-            color: var(--lo-ink);
+            color: var(--lo-ink-strong);
         }
         .desk .fn { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
         .desk .ln { color: var(--lo-muted); font-size: 0.82em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-        .desk.empty { background-color: transparent; border-style: dashed; box-shadow: none; cursor: pointer; }
-        .desk.disabled { opacity: 0.25; border-style: dotted; background: transparent; box-shadow: none; }
-        .desk.selected { border-color: var(--lo-blue); box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.35); }
-        .desk.viol { border-color: var(--lo-red); box-shadow: 0 0 0 2px rgba(197, 48, 48, 0.35); }
-        .desk.dragover { border-color: var(--lo-green); box-shadow: 0 0 0 3px rgba(39, 103, 73, 0.35); }
+        .desk.empty { background-color: transparent; border-style: dashed; }
+        .desk.disabled { opacity: 0.3; border-style: dotted; background: transparent; }
+        .desk.viol { background-color: var(--lo-tyttebaer-soft); border-color: var(--lo-tyttebaer); box-shadow: 0 0 0 2px color-mix(in srgb, var(--lo-tyttebaer) 35%, transparent); }
+        .desk.selected { background-color: var(--lo-accent-soft); border-color: var(--lo-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lo-focus) 35%, transparent); }
+        .desk.dragover { border-color: var(--lo-accent); border-style: solid; box-shadow: 0 0 0 3px color-mix(in srgb, var(--lo-focus) 35%, transparent); }
         body.edit-mode .desk { cursor: crosshair; }
 
         .room-fixture {
@@ -445,93 +594,89 @@
             font-family: var(--font-display);
             font-weight: 600;
             letter-spacing: 0.15em;
-            border-radius: 3px;
+            border-radius: var(--radius-sm);
             font-size: 0.72rem;
         }
-        .fixture-tavle { background-color: var(--lo-tavle); color: var(--lo-mint); border: 1px solid var(--lo-ink-strong); }
-        .fixture-dor { background-color: #EBDDC3; color: #7A5C2E; border: 1px solid #C9B282; letter-spacing: 0.08em; }
+        .fixture-tavle { background-color: var(--lo-tavle); color: var(--gra-50); border: 1px solid var(--lo-border-strong); }
+        .fixture-dor { background-color: var(--lo-sand); color: var(--lo-ink); border: 1px solid var(--lo-border-strong); letter-spacing: 0.08em; }
+        .fixture-tavle.clickable { cursor: pointer; z-index: 3; }
+        .desk:focus-visible, .tray-chip:focus-visible, .dor-slot:focus-visible, .fixture-tavle:focus-visible { z-index: 4; }
+        .dor-slot {
+            position: absolute; z-index: 3; cursor: pointer;
+            border: 1.5px dashed var(--lo-muted); border-radius: var(--radius-sm); background: var(--lo-surface); opacity: 0.85;
+        }
+        .dor-slot:hover { border-color: var(--lo-accent); border-style: solid; opacity: 1; }
+        .dor-slot.on { background: transparent; border: 2px solid var(--lo-accent); opacity: 1; }
 
         /* Elevar utan plass */
         #tray-container { margin-top: 1rem; }
-        #tray-container h3 { font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--lo-warn); }
-        #tray { display: flex; flex-wrap: wrap; gap: 0.5rem; min-height: 2.5rem; padding: 0.5rem; border: 1px dashed var(--lo-border-strong); border-radius: 5px; background: var(--lo-surface); }
+        #tray-container h3 { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--lo-molte-text); }
+        #tray { display: flex; flex-wrap: wrap; gap: 0.5rem; min-height: 2.5rem; padding: 0.5rem; border: 1px dashed var(--lo-molte); border-radius: var(--radius-md); background: var(--lo-molte-soft); }
         .tray-chip {
-            padding: 0.4rem 0.75rem;
-            background-color: #fff;
-            border: 1.5px solid var(--lo-warn);
-            border-radius: 4px;
+            padding: 0.35rem 0.75rem;
+            background-color: var(--lo-surface);
+            border: 1.5px solid var(--lo-molte);
+            border-radius: var(--radius-md);
             font-size: 0.85rem;
             font-weight: 600;
-            color: var(--lo-ink);
+            color: var(--lo-ink-strong);
             cursor: pointer;
             user-select: none;
         }
-        .tray-chip.selected { border-color: var(--lo-blue); box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.35); }
+        .tray-chip.selected { border-color: var(--lo-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lo-focus) 35%, transparent); }
 
-        /* Brotmeldingar */
+        /* Brotmeldingar og feil */
         #violations { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
-        .viol-msg {
+        .viol-msg, #error-message {
             padding: 0.5rem 0.75rem;
-            background-color: rgba(197, 48, 48, 0.07);
-            border: 1px solid var(--lo-red);
+            background-color: var(--lo-tyttebaer-soft);
+            border: 1px solid var(--lo-tyttebaer);
             border-left-width: 4px;
-            border-radius: 5px;
-            font-size: 0.85rem;
-            color: var(--lo-red);
+            border-radius: var(--radius-md);
+            font-size: 0.88rem;
+            color: var(--lo-tyttebaer);
         }
-
-        #error-message {
-            margin-top: 1rem;
-            padding: 0.75rem;
-            background-color: rgba(197, 48, 48, 0.07);
-            color: var(--lo-red);
-            border: 1px solid var(--lo-red);
-            border-radius: 5px;
-            text-align: center;
-        }
+        #error-message { flex-basis: 100%; margin: 0.6rem 0; padding: 0.65rem 0.85rem; font-size: 0.95rem; }
 
         footer { margin-top: 1rem; font-family: var(--font-mono); color: var(--lo-muted); font-size: 0.85rem; text-align: center; }
         footer a { color: var(--lo-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: color 0.2s; }
-        footer a:hover { color: var(--lo-blue); }
+        footer a:hover { color: var(--lo-link); }
         footer svg { width: 1.2rem; height: 1.2rem; fill: currentColor; }
 
         /* Hjelp / kom i gang */
         #help-button {
-            position: absolute;
-            top: 1.5rem;
-            right: 4.1rem;
-            width: 2.15rem;
-            height: 2.15rem;
+            flex-shrink: 0;
+            width: 2.25rem;
+            height: 2.25rem;
             padding: 0;
             font-family: var(--font-display);
             font-size: 1.05rem;
-            font-weight: 600;
-            background-color: transparent;
+            font-weight: 700;
+            background-color: var(--lo-surface);
             border: 1px solid var(--lo-border-strong);
-            color: var(--lo-muted);
-            border-radius: 50%;
+            color: var(--lo-accent);
         }
-        #help-button:hover { background-color: var(--lo-blue); border-color: var(--lo-blue); color: #fff; }
+        #help-button:hover { background-color: var(--lo-subtle); }
 
-        #help-dialog {
+        dialog.app-dialog {
             margin: auto;
-            border: 1px solid var(--lo-border-strong);
-            border-radius: 6px;
+            border: 1px solid var(--lo-border);
+            border-radius: var(--radius-lg);
             background: var(--lo-surface);
             color: var(--lo-ink);
             padding: 0;
             max-width: 34rem;
             width: calc(100% - 2rem);
-            box-shadow: 0 12px 32px rgba(2, 6, 23, .22);
+            box-shadow: var(--shadow-dialog);
             max-height: calc(100vh - 3rem);
             overflow-y: auto;
         }
-        #help-dialog::backdrop { background: rgba(21, 32, 43, .55); }
+        dialog.app-dialog::backdrop { background: color-mix(in srgb, var(--lo-tavle) 55%, transparent); }
         .help-inner { padding: 1.75rem; }
-        #help-dialog h2 {
+        dialog.app-dialog h2 {
             font-family: var(--font-display);
             font-size: 1.4rem;
-            font-weight: 600;
+            font-weight: 700;
             letter-spacing: -0.02em;
             color: var(--lo-ink-strong);
         }
@@ -548,16 +693,16 @@
             counter-increment: h;
             display: grid;
             grid-template-columns: 1.6rem 1fr;
-            gap: .75rem;
+            gap: 0 .75rem;
             align-items: start;
         }
         .help-steps li::before {
             content: counter(h);
             font-family: var(--font-mono);
             font-size: .78rem;
-            color: var(--lo-blue);
+            color: var(--lo-accent);
             border: 1px solid var(--lo-border-strong);
-            border-radius: 3px;
+            border-radius: var(--radius-sm);
             text-align: center;
             padding: .12rem 0;
             line-height: 1.3;
@@ -578,6 +723,8 @@
             color: var(--lo-muted);
             line-height: 1.45;
         }
+        .news-list { margin: 1.1rem 0 0; padding-left: 1.2rem; display: grid; gap: .55rem; font-size: .95rem; }
+        .news-list li::marker { color: var(--lo-accent); }
         .help-foot {
             display: flex;
             flex-wrap: wrap;
@@ -588,7 +735,7 @@
             padding-top: 1.1rem;
             border-top: 1px solid var(--lo-border);
         }
-        .help-foot a { color: var(--lo-blue); font-size: .9rem; font-weight: 600; text-decoration: none; }
+        .help-foot a { color: var(--lo-link); font-size: .9rem; font-weight: 600; text-decoration: none; }
         .help-foot a:hover { text-decoration: underline; }
         .help-foot button { padding: .6rem 1.3rem; }
 
@@ -596,27 +743,93 @@
 
         .hidden { display: none !important; }
 
+        /* ---------- Topplinje, lagring og meny ---------- */
+        .topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-bottom: 1.25rem; }
+        .topbar header { flex: 1; min-width: 14rem; margin: 0; }
+        body.step2 { padding: 0.75rem; }
+        body.step2 .main-container { max-width: 104rem; padding: 0.9rem 1.25rem 1.25rem; margin-bottom: 1rem; }
+        body.step2 .topbar { margin-bottom: 0.75rem; }
+        body.step2 .topbar header { text-align: left; flex: 0 1 auto; min-width: 0; }
+        body.step2 h1 { font-size: 1.4rem; }
+        body.step2 header p { display: none; }
+        .savebar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; flex: 1; justify-content: flex-end; }
+        .savebar > input[type="text"] { width: 13rem; }
+        .savebar button, .menu > summary { padding: 0.45rem 0.9rem; font-size: 0.87rem; }
+        .save-status { font-family: var(--font-mono); font-size: 0.78rem; color: var(--lo-muted); min-width: 8.5rem; }
+        .save-status.warn { color: var(--lo-molte-text); font-weight: 600; }
+        .menu { position: relative; }
+        .menu > summary {
+            list-style: none; cursor: pointer; font-weight: 600;
+            background-color: var(--lo-surface);
+            border: 1px solid var(--lo-border-strong); border-radius: var(--radius-md); color: var(--lo-ink-strong);
+        }
+        .menu > summary::-webkit-details-marker { display: none; }
+        .menu > summary:hover, .menu[open] > summary { background-color: var(--lo-subtle); }
+        .menu-body {
+            position: absolute; right: 0; top: calc(100% + 0.4rem); z-index: 20;
+            width: 23rem; max-width: 90vw; padding: var(--space-4);
+            display: grid; gap: 0.5rem;
+            background: var(--lo-surface); border: 1px solid var(--lo-border-strong); border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-dialog);
+        }
+        .menu-body label { margin: 0.25rem 0 0; font-size: 0.82rem; color: var(--lo-muted); }
+        .menu-body .hint { margin: 0.25rem 0 0; }
+        .menu-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .menu-row select { flex: 1; min-width: 8rem; max-width: none; }
+
+        /* ---------- Startsida ---------- */
+        .section-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--lo-ink-strong); margin-bottom: 0.6rem; }
+        .saved-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.6rem; margin-bottom: 1.5rem; }
+        .saved-card {
+            display: flex; flex-direction: column; align-items: flex-start; gap: 0.1rem; text-align: left;
+            padding: 0.7rem 0.9rem; background: var(--lo-surface); color: var(--lo-ink-strong);
+            border: 1px solid var(--lo-border-strong);
+        }
+        .saved-card:hover { border-color: var(--lo-accent); background: var(--lo-subtle); }
+        .saved-card span { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; color: var(--lo-muted); }
+        .field-block { margin-bottom: 1rem; }
+        .grow { flex: 1; }
+
+        /* ---------- Steg 2: innstillingar ved sida av kartet ---------- */
+        .workspace { display: block; }
+        @media (min-width: 1000px) {
+            .workspace { display: grid; grid-template-columns: 22rem minmax(0, 1fr); gap: 1rem; align-items: start; }
+            .side { position: sticky; top: 0.75rem; max-height: calc(100vh - 1.5rem); overflow-y: auto; }
+        }
+        .side-hint { margin: 0 0 0.6rem; }
+
         /* ---------- UTSKRIFT ---------- */
         @page { size: landscape; margin: 1.2cm; }
         @media print {
+            /* Utskrifta er alltid lys, same kva modus skjermen står i */
+            :root, :root:not([data-theme="light"]), [data-theme] {
+                color-scheme: light;
+                --lo-bg: #FFFFFF; --lo-surface: #FFFFFF; --lo-subtle: #FFFFFF;
+                --lo-ink: #000000; --lo-ink-strong: #000000; --lo-muted: #444444;
+                --lo-border: #999999; --lo-border-strong: #444444;
+            }
             body { background: white; color: black; padding: 0; display: block; }
-            body > *:not(.main-container), .main-container > *:not(main), main > *:not(#step2-container),
-            #step2-container > *:not(#print-area) { display: none !important; }
-            .main-container { background: white; border: none; box-shadow: none; padding: 0; max-width: 100%; margin: 0; }
+            .topbar, .side, .action-row, .map-toolbar, #error-message, #step1-container, footer,
+            input.map-title-edit, .dor-slot { display: none !important; }
+            .workspace { display: block; }
+            #map-title-display { display: block; }
+            body.step2 { padding: 0; }
+            body.step2 .main-container { padding: 0; margin: 0; max-width: 100%; }
+            .main-container { background: white; border: none; padding: 0; max-width: 100%; margin: 0; }
             #map-outer { background: white; border: none; padding: 0; }
             #map-title-display { color: black; font-size: 15pt; margin-bottom: 0; }
             #map-date-display { color: #444; font-size: 8pt; margin-bottom: 0.25rem; }
-            #map-room { border-color: #333; background: white; background-image: none; margin: 0 auto; }
+            #map-room { border-color: #333; background: white; margin: 0 auto; }
             .desk { background: white; border-color: #444; color: black; box-shadow: none !important; }
             .desk .ln { color: #444; }
             .desk.empty { background: white; border-style: dashed; border-color: #b0b0b0; }
             .desk.disabled { display: none; }
-            .desk.viol { border-color: #444; }
+            .desk.viol, .desk.selected { background: white; border-color: #444; }
             /* Tving fargane, elles forsvinn kvit tavletekst når «bakgrunnsgrafikk» er av */
             .fixture-tavle, .fixture-dor { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .fixture-tavle { background: #15202B; color: #fff; border-color: #15202B; }
-            .fixture-dor { background: #e0cfae; color: #4a3720; border-color: #8a7040; }
-            #tray-container, #violations, #help-dialog, #help-button { display: none !important; }
+            .fixture-tavle { background: #0E1F22; color: #fff; border-color: #0E1F22; }
+            .fixture-dor { background: #F4EFE6; color: #000; border-color: #5A6870; }
+            #tray-container, #violations, dialog.app-dialog, #help-button { display: none !important; }
             #print-unplaced:not(:empty) {
                 display: block;
                 margin-top: .5rem;
@@ -631,17 +844,35 @@
 <body>
 
 
-    <dialog id="help-dialog" aria-labelledby="help-title">
+    <dialog id="news-dialog" class="app-dialog" aria-labelledby="news-title">
+        <div class="help-inner">
+            <h2 id="news-title">Klassekartet har fått ny drakt</h2>
+            <p class="help-lede">Klassane du har lagra, er her framleis. Dette er nytt:</p>
+            <ul class="news-list">
+                <li>Kartet står ved sida av innstillingane, så du ser med ein gong kva ei endring gjer.</li>
+                <li>Klassenamn og «Lagre» ligg øvst. Arbeidet ditt blir teke vare på om du lukkar fana.</li>
+                <li>Tavle og dører flyttar du i kartet. Rommet kan ha fleire tavler.</li>
+                <li>Reglar kan du lage ved å klikke på elevane i kartet.</li>
+                <li>Appen hugsar dei siste karta, og kan unngå same sidemann som sist.</li>
+            </ul>
+            <div class="help-foot">
+                <a id="news-guide-link" href="#" target="_blank" rel="noopener noreferrer">Sjå rettleiinga</a>
+                <button id="news-close" class="btn-primary" autofocus>Greitt</button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="help-dialog" class="app-dialog" aria-labelledby="help-title">
         <div class="help-inner">
             <h2 id="help-title">Slik kjem du i gang</h2>
             <p class="help-lede">Rekkjefølgja under sparar deg for omtrekking, fordi kvart steg byggjer på det førre.</p>
             <ol class="help-steps">
-                <li><b>Lim inn klassa</b><span>Eitt namn per linje — eller hent ein klasse du har lagra før.</span></li>
-                <li><b>Sett opp rommet fyrst</b><span>Oppsett, tavle, dører, og kryss ut bord som ikkje finst. Dette avgjer kven som blir naboar.</span></li>
-                <li><b>Så sitjereglane</b><span>Éin regel per gruppe — kryss av alle det gjeld, ikkje eitt par om gongen.</span></li>
+                <li><b>Lim inn klassa</b><span>Eitt namn per linje, eller vel ein klasse du har lagra før.</span></li>
+                <li><b>Sett opp rommet fyrst</b><span>Vel oppsett til venstre. Tavle, dører og bord som ikkje finst, ordnar du rett i kartet.</span></li>
+                <li><b>Så sitjereglane</b><span>Kryss av i lista, eller vel «Lag regel» og klikk på elevane i kartet.</span></li>
                 <li><b>Trekk kartet</b><span>Trykk fleire gonger til du får eit du likar.</span></li>
-                <li><b>Finjuster til slutt</b><span>Dra elevar eller klikk på to bord for å byte. Ei ny trekking overskriv justeringane.</span></li>
-                <li><b>Lagre klassa</b><span>Gjev du klassen namn, blir elevar, reglar, rom og plassering hugsa til neste gong.</span></li>
+                <li><b>Finjuster til slutt</b><span>Dra elevar eller klikk på to bord for å byte. Angre tek deg eitt steg tilbake.</span></li>
+                <li><b>Lagre klassen</b><span>Gje klassen namn øvst og trykk «Lagre». Elevar, reglar, rom og dei fem siste karta blir hugsa.</span></li>
                 <li><b>Skriv ut eller last ned PNG</b></li>
             </ol>
             <div class="help-foot">
@@ -652,25 +883,58 @@
     </dialog>
 
     <div class="main-container">
-        <button id="help-button" class="no-print" aria-label="Slik kjem du i gang" title="Slik kjem du i gang">?</button>
-        <button id="restart-button" class="no-print" aria-label="Start på nytt" title="Start på nytt">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.3"/></svg>
-        </button>
-        <header>
-            <h1><span class="mark">Klassekart</span>-generator 🪑</h1>
-            <p>Lag klassekart frå namneliste eller <strong>Visma InSchool</strong> — med romoppsett og sitjereglar.</p>
-        </header>
+        <div class="topbar">
+            <header>
+                <h1>Klassekart</h1>
+                <p>Lag klassekart frå namneliste eller <strong>Visma InSchool</strong>, med romoppsett og sitjereglar.</p>
+            </header>
+            <div id="savebar" class="savebar hidden">
+                <input type="text" id="class-name-input" aria-label="Namn på klassen" placeholder="Namn på klassen, t.d. 1STA">
+                <button id="save-class-button" class="btn-secondary btn-save" title="Tek med elevane, sitjereglane, romoppsettet, utkryssa bord, tittelen, plasseringa og dei fem siste karta. Lagrar i denne nettlesaren.">Lagre</button>
+                <span id="save-status" class="save-status" aria-live="polite"></span>
+                <details class="menu" id="more-menu">
+                    <summary>Meir</summary>
+                    <div class="menu-body">
+                        <label for="saved-classes">Lagra klassar</label>
+                        <div class="menu-row">
+                            <select id="saved-classes"></select>
+                            <button id="load-class-button" class="btn-secondary">Hent</button>
+                            <button id="delete-class-button" class="btn-secondary">Slett</button>
+                        </div>
+                        <label for="history-select">Tidlegare kart for denne klassen</label>
+                        <div class="menu-row">
+                            <select id="history-select"></select>
+                            <button id="history-load-button" class="btn-secondary">Vis</button>
+                        </div>
+                        <label>Flytt klassen til ei anna maskin</label>
+                        <div class="menu-row">
+                            <button id="export-class-button" class="btn-secondary">Eksporter fil</button>
+                            <button id="import-class-button" class="btn-secondary">Importer fil</button>
+                        </div>
+                        <p class="hint" id="storage-status">Lagringa skjer i denne nettlesaren. Arbeidet ditt blir òg teke vare på om du lukkar fana.</p>
+                    </div>
+                </details>
+                <button id="restart-button" class="btn-secondary" title="Til startsida for å velje ein annan klasse">Byt klasse</button>
+            </div>
+            <button id="help-button" aria-label="Slik kjem du i gang" title="Slik kjem du i gang">?</button>
+            <input type="file" id="import-file" accept="application/json,.json" class="hidden">
+        </div>
 
         <main>
-            <!-- STEG 1: Elevliste -->
+            <!-- STEG 1: Vel eller lag klasse -->
             <div id="step1-container">
+                <div id="saved-on-start" class="hidden">
+                    <h2 class="section-title">Klassane dine</h2>
+                    <div id="saved-cards" class="saved-cards"></div>
+                    <h2 class="section-title">Ny klasse</h2>
+                </div>
                 <div class="input-tabs">
                     <button class="input-tab active" data-mode="namneliste">Frå namneliste</button>
                     <button class="input-tab" data-mode="visma">Frå Visma InSchool</button>
                 </div>
 
                 <div id="guide-container" class="guide-box hidden">
-                    <h2>Slik gjer du:</h2>
+                    <h2>Slik gjer du</h2>
                     <ol>
                         <li>Skriv ut elevliste frå Visma InSchool (elevliste med bilete, inkluder namneliste).</li>
                         <li>Kopier <strong>heile</strong> tabellen med namnelista (nummer, klasse, elevnamn, faglærarnamn).</li>
@@ -678,25 +942,22 @@
                     </ol>
                 </div>
 
-                <div style="margin-bottom: 1rem;">
+                <div class="field-block">
                     <label for="student-list" id="student-list-label">Namneliste</label>
                     <textarea id="student-list" rows="10" placeholder="Skriv inn eitt namn per linje...&#10;&#10;Døme:&#10;Nora Bakke&#10;Aisha Warsame&#10;Jakub Kowalski"></textarea>
                 </div>
-                <div class="button-row">
-                    <button id="init-button" class="btn-primary" style="flex: 1;">Vidare →</button>
+                <div class="button-row" id="start-buttons">
+                    <button id="init-button" class="btn-primary grow">Vidare</button>
                     <button id="empty-class-button" class="btn-secondary">Start med tom klasse</button>
-                </div>
-                <div id="saved-on-start" class="hidden" style="margin-top: 1rem;">
-                    <label for="start-saved-select">…eller hent ein lagra klasse</label>
-                    <div class="button-row">
-                        <select id="start-saved-select" style="flex: 1; max-width: none;"></select>
-                        <button id="start-load-button" class="btn-secondary">📂 Hent</button>
-                    </div>
+                    <button id="import-start-button" class="btn-secondary">Importer fil</button>
                 </div>
             </div>
 
             <!-- STEG 2: Kart -->
             <div id="step2-container" class="hidden">
+              <div class="workspace">
+                <aside class="side" aria-label="Innstillingar">
+                <p class="hint side-hint">Set opp rommet fyrst, så reglane. Kartet til høgre følgjer med.</p>
 
                 <details class="panel" id="panel-rom">
                     <summary>
@@ -704,18 +965,16 @@
                         <span class="panel-sum" id="sum-rom"></span>
                     </summary>
                     <div class="panel-body">
-                    <div class="controls-row" style="margin-bottom: 1rem;">
-                        <div class="preset-buttons">
-                            <button class="preset-btn" data-preset="rader">Rader</button>
-                            <button class="preset-btn active" data-preset="par">Tobord</button>
-                            <button class="preset-btn" data-preset="firar">Firarbord</button>
-                            <button class="preset-btn" data-preset="hestesko">Hestesko</button>
-                            <button class="preset-btn" data-preset="custom">Eige rom</button>
-                        </div>
+                    <div class="preset-buttons">
+                        <button class="preset-btn" data-preset="rader">Rader</button>
+                        <button class="preset-btn active" data-preset="par">Tobord</button>
+                        <button class="preset-btn" data-preset="firar">Firarbord</button>
+                        <button class="preset-btn" data-preset="hestesko">Hestesko</button>
+                        <button class="preset-btn" data-preset="custom">Eige rom</button>
                     </div>
-                    <div id="custom-room-box" class="hidden" style="margin-bottom: 1rem;">
-                        <label for="custom-rows-input">Rader i rommet — éi linje per rad</label>
-                        <textarea id="custom-rows-input" rows="5" style="min-height: 0; font-family: var(--font-mono);" placeholder="2+6&#10;3+6&#10;3+7&#10;2+7"></textarea>
+                    <div id="custom-room-box" class="hidden">
+                        <label for="custom-rows-input">Rader i rommet, éi linje per rad</label>
+                        <textarea id="custom-rows-input" rows="5" placeholder="2+6&#10;3+6&#10;3+7&#10;2+7"></textarea>
                         <p class="hint">Kvart tal er bord som står inntil kvarandre (naboar), <strong>+</strong> er gang mellom dei. Tom linje gjev luft mellom radene. Døme: <code>2+6</code> = to bord, gang, seks bord.</p>
                     </div>
                     <div class="controls-row">
@@ -726,51 +985,6 @@
                         <div class="control-item dim-item">
                             <label for="cols-input" id="cols-label">Par per rad</label>
                             <input type="number" id="cols-input" min="1" max="12" value="3">
-                        </div>
-                        <div class="control-item">
-                            <label for="tavle-select">Tavle</label>
-                            <select id="tavle-select">
-                                <option value="top" selected>Framme (topp)</option>
-                                <option value="bottom">Bak (botn)</option>
-                                <option value="left">Venstre</option>
-                                <option value="right">Høgre</option>
-                            </select>
-                        </div>
-                        <div class="control-item">
-                            <label for="dor-wall-select">Dør 1 – vegg</label>
-                            <select id="dor-wall-select">
-                                <option value="none">Ingen</option>
-                                <option value="top" selected>Framme</option>
-                                <option value="bottom">Bak</option>
-                                <option value="left">Venstre</option>
-                                <option value="right">Høgre</option>
-                            </select>
-                        </div>
-                        <div class="control-item">
-                            <label for="dor-pos-select">Dør 1 – plassering</label>
-                            <select id="dor-pos-select">
-                                <option value="start">Til venstre / øvst</option>
-                                <option value="mid">Midt på</option>
-                                <option value="end" selected>Til høgre / nedst</option>
-                            </select>
-                        </div>
-                        <div class="control-item">
-                            <label for="dor2-wall-select">Dør 2 – vegg</label>
-                            <select id="dor2-wall-select">
-                                <option value="none" selected>Ingen</option>
-                                <option value="top">Framme</option>
-                                <option value="bottom">Bak</option>
-                                <option value="left">Venstre</option>
-                                <option value="right">Høgre</option>
-                            </select>
-                        </div>
-                        <div class="control-item">
-                            <label for="dor2-pos-select">Dør 2 – plassering</label>
-                            <select id="dor2-pos-select">
-                                <option value="start" selected>Til venstre / øvst</option>
-                                <option value="mid">Midt på</option>
-                                <option value="end">Til høgre / nedst</option>
-                            </select>
                         </div>
                         <div class="control-item">
                             <label for="max-per-bord">Maks per bord</label>
@@ -784,6 +998,8 @@
                                 <option value="6">6</option>
                             </select>
                         </div>
+                    </div>
+                    <div class="controls-row">
                         <div class="control-item toggle-row">
                             <input type="checkbox" id="ingen-aleine">
                             <label for="ingen-aleine">Unngå at nokon sit åleine</label>
@@ -792,6 +1008,34 @@
                             <input type="checkbox" id="show-lastname-toggle">
                             <label for="show-lastname-toggle">Vis etternamn</label>
                         </div>
+                    </div>
+                    <p class="hint">Tavle og dører flyttar du i kartet: vel «Tavle og dører» over kartet.</p>
+                    <!-- Tilstanden for tavle og dører. Blir styrt frå kartet, ikkje herifrå. -->
+                    <div class="hidden">
+                        <select id="dor-wall-select" aria-hidden="true" tabindex="-1">
+                            <option value="none">Ingen</option>
+                            <option value="top" selected>Framme</option>
+                            <option value="bottom">Bak</option>
+                            <option value="left">Venstre</option>
+                            <option value="right">Høgre</option>
+                        </select>
+                        <select id="dor-pos-select" aria-hidden="true" tabindex="-1">
+                            <option value="start">Til venstre / øvst</option>
+                            <option value="mid">Midt på</option>
+                            <option value="end" selected>Til høgre / nedst</option>
+                        </select>
+                        <select id="dor2-wall-select" aria-hidden="true" tabindex="-1">
+                            <option value="none" selected>Ingen</option>
+                            <option value="top">Framme</option>
+                            <option value="bottom">Bak</option>
+                            <option value="left">Venstre</option>
+                            <option value="right">Høgre</option>
+                        </select>
+                        <select id="dor2-pos-select" aria-hidden="true" tabindex="-1">
+                            <option value="start" selected>Til venstre / øvst</option>
+                            <option value="mid">Midt på</option>
+                            <option value="end">Til høgre / nedst</option>
+                        </select>
                     </div>
                     </div>
                 </details>
@@ -803,23 +1047,11 @@
                     </summary>
                     <div class="panel-body">
                     <div id="roster"></div>
-                    <div class="rule-form" style="margin-top: 0.75rem;">
-                        <textarea id="add-student-input" rows="1" placeholder="Nytt namn, t.d. Nora Bakke — eller lim inn fleire namn, eitt per linje"></textarea>
-                        <button id="add-student-button" class="btn-secondary">+ Legg til elev</button>
+                    <div class="rule-form">
+                        <textarea id="add-student-input" rows="1" aria-label="Nytt namn" placeholder="Nytt namn, eller lim inn fleire (eitt per linje)"></textarea>
+                        <button id="add-student-button" class="btn-secondary">+ Legg til</button>
                     </div>
-                    <p class="hint">Rediger eit namn ved å skrive i feltet. Trykk Enter for å leggje til. Nye elevar hamnar i «utan plass» til du plasserer dei eller trekkjer kartet på nytt.</p>
-
-                    <div class="storage-row">
-                        <input type="text" id="class-name-input" placeholder="Namn på klassen, t.d. 1STA">
-                        <button id="save-class-button" class="btn-secondary" title="Tek med elevane, sitjereglane, romoppsettet, utkryssa bord, tittelen og sjølve plasseringa. Lagrar i denne nettlesaren.">💾 Lagre klasse</button>
-                        <select id="saved-classes"></select>
-                        <button id="load-class-button" class="btn-secondary">📂 Hent</button>
-                        <button id="delete-class-button" class="btn-secondary">🗑️ Slett</button>
-                        <button id="export-class-button" class="btn-secondary" title="Tek med elevane, sitjereglane, romoppsettet, utkryssa bord, tittelen og sjølve plasseringa. Lastar ned som JSON-fil.">⬇️ Eksporter fil</button>
-                        <button id="import-class-button" class="btn-secondary">⬆️ Importer fil</button>
-                        <input type="file" id="import-file" accept="application/json,.json" class="hidden">
-                    </div>
-                    <p class="hint" id="storage-status">Lagre og eksporter tek med <strong>elevane, sitjereglane, romoppsettet, utkryssa bord, tittelen og sjølve plasseringa</strong> — ikkje berre namnelista. Lagringa skjer i denne nettlesaren; skal klassen med til ei anna maskin, bruk eksporter og importer.</p>
+                    <p class="hint">Rett eit namn ved å skrive i feltet. Enter eller Tab går til neste. Nye elevar får ein ledig plass utan at dei andre blir flytta.</p>
                     </div>
                 </details>
 
@@ -829,54 +1061,81 @@
                         <span class="panel-sum" id="sum-reglar"></span>
                     </summary>
                     <div class="panel-body">
-                    <label style="font-size: 0.85rem; color: var(--lo-muted);">Kryss av elevane regelen gjeld (to eller fleire):</label>
+                    <label for="rule-search" class="small-label">Kryss av elevane regelen gjeld (to eller fleire)</label>
+                    <input type="text" id="rule-search" placeholder="Søk etter namn">
                     <div id="rule-picker"></div>
                     <div class="rule-form">
-                        <select id="rule-type">
-                            <option value="apart">ingen av desse skal sitte saman</option>
-                            <option value="saman">desse skal sitte saman</option>
+                        <select id="rule-type" aria-label="Type regel">
+                            <option value="apart">ingen av desse skal sitje saman</option>
+                            <option value="saman">desse skal sitje saman</option>
                         </select>
                         <button id="add-rule-button" class="btn-secondary">+ Legg til regel</button>
                     </div>
                     <div class="rule-chips" id="rule-chips"></div>
-                    <p class="hint">Reglane gjeld naboplassar: sidemann, same tobord/firarbord, eller naboen i hesteskoen. «Ikkje saman» tyder at ingen i utvalet blir naboar; «saman» at dei blir plasserte samla.</p>
+                    <div class="toggle-row avoid-row">
+                        <input type="checkbox" id="avoid-last">
+                        <label for="avoid-last">Unngå same sidemann som i førre kart</label>
+                    </div>
+                    <p class="hint">Du kan òg lage reglar rett i kartet: vel «Lag regel» over kartet og klikk på elevane. Reglane gjeld naboplassar: sidemann, same tobord/firarbord, eller naboen i hesteskoen.</p>
                     </div>
                 </details>
+                </aside>
 
+                <section class="stage" aria-label="Kart">
                 <div class="action-row">
-                    <button id="generate-button" class="btn-green">🎲 Trekk klassekart</button>
-                    <input type="text" id="map-title-input" aria-label="Tittel på kartet" placeholder="Tittel, t.d. Klassekart 1STA">
-                    <button id="print-button" class="btn-secondary">🖨️ Skriv ut</button>
-                    <button id="png-button" class="btn-secondary">🖼️ Last ned PNG</button>
+                    <button id="generate-button" class="btn-primary">Trekk klassekart</button>
+                    <button id="print-button" class="btn-secondary">Skriv ut</button>
+                    <button id="png-button" class="btn-secondary">Last ned PNG</button>
                 </div>
 
                 <div class="map-toolbar">
-                    <span class="tb-label">Rediger bord</span>
-                    <div class="segmented" id="edit-scope-seg">
-                        <button type="button" class="seg-btn active" data-edit="off">Av</button>
-                        <button type="button" class="seg-btn" data-edit="seat">Enkeltplass</button>
-                        <button type="button" class="seg-btn" data-edit="unit">Heile bordet</button>
+                    <span class="tb-label" id="mode-label">Klikk i kartet</span>
+                    <div class="segmented" id="edit-scope-seg" role="group" aria-labelledby="mode-label">
+                        <button type="button" class="seg-btn active" data-edit="move">Flytt elevar</button>
+                        <button type="button" class="seg-btn" data-edit="rule">Lag regel</button>
+                        <button type="button" class="seg-btn" data-edit="seat">Kryss ut plass</button>
+                        <button type="button" class="seg-btn" data-edit="unit">Kryss ut bord</button>
+                        <button type="button" class="seg-btn" data-edit="dor">Tavle og dører</button>
                     </div>
+                    <span id="map-rule-actions" class="hidden">
+                        <button type="button" id="map-rule-apart" class="btn-secondary">Skal ikkje sitje saman</button>
+                        <button type="button" id="map-rule-saman" class="btn-secondary">Skal sitje saman</button>
+                    </span>
+                    <span id="tavle-actions" class="hidden">
+                        <span class="tb-label" id="tavle-label">Tavle</span>
+                        <span class="segmented" role="group" aria-labelledby="tavle-label">
+                            <button type="button" class="seg-btn" data-wall="top">Framme</button>
+                            <button type="button" class="seg-btn" data-wall="right">Høgre</button>
+                            <button type="button" class="seg-btn" data-wall="bottom">Bak</button>
+                            <button type="button" class="seg-btn" data-wall="left">Venstre</button>
+                        </span>
+                    </span>
                     <button type="button" id="undo-button" class="btn-secondary" disabled>↩ Angre</button>
                     <span class="hint" id="edit-hint"></span>
                 </div>
+                <div id="error-home"></div>
 
                 <div id="print-area">
                     <div id="map-outer">
-                        <div id="map-title-display">Klassekart</div>
-                        <div id="map-date-display"></div>
+                        <div class="map-head">
+                            <input type="text" id="map-title-input" class="map-title-edit" aria-label="Tittel på kartet" placeholder="Klassekart">
+                            <div id="map-title-display">Klassekart</div>
+                            <div id="map-date-display"></div>
+                        </div>
                         <div id="map-room"></div>
                         <div id="tray-container" class="hidden">
-                            <h3>⚠️ Elevar utan plass — klikk på eleven, så på bordet han skal sitte ved</h3>
+                            <h3>Elevar utan plass: klikk på eleven, så på bordet han skal sitje ved</h3>
                             <div id="tray"></div>
                         </div>
                         <div id="violations"></div>
                         <div id="print-unplaced" aria-hidden="true"></div>
                     </div>
                 </div>
+                </section>
+              </div>
             </div>
 
-            <div id="error-message" class="hidden"></div>
+            <div id="error-message" class="hidden" role="alert"></div>
         </main>
     </div>
 
@@ -897,7 +1156,17 @@
         let assignment = {};          // seatId -> studentId
         let selected = null;          // {kind: 'seat'|'tray', id}
         let layout = null;
-        let editMode = 'off';         // 'off' | 'seat' | 'unit'
+        let editMode = 'move';        // 'move' | 'rule' | 'seat' | 'unit' | 'dor'
+        const WALLS = ['top', 'right', 'bottom', 'left'];
+        let tavler = ['top'];         // veggene som har tavle (ingen, éin eller fleire)
+        let ruleSel = new Set();      // elevar valde i kartet til ein ny regel
+        let mapHistory = [];          // tidlegare lagra kart, nyaste fyrst: {date, room, seating, pairs, key}
+        let loadedName = '';          // namnet klassen er lagra under (tomt = aldri lagra)
+        let lastSavedJson = null;     // tilstanden slik han var ved siste lagring
+        let mapDate = new Date().toISOString();   // når kartet sist vart trekt
+        let lastRoom = null;          // rominnstillingane ved siste oppteikning (til angre)
+        let lastCustomKey = '';
+        let stuMap = new Map();       // id -> elev
         let printFit = null;          // {w, h} medan kartet blir teikna for utskrift
         let undoStack = [];           // {assignment, disabled} — plassering og utkryssa bord
         let manualEdits = false;      // sett når læraren har flytta nokon sjølv
@@ -917,8 +1186,8 @@
             hestesko: ['Bord per side', 'Bord bak'],
         };
         const STORE_KEY = 'klassekart.klasser';
-        const SEEN_KEY = 'klassekart.sett-guide';
-        const GUIDE_URL = 'https://claude.ai/code/artifact/315f6ae3-15ea-442f-9696-8eb2f2b3428d';
+        const SESSION_KEY = 'klassekart.okt';
+        const GUIDE_URL = 'klassekart-demo.html';   // rettleiinga ligg ved sida av appen
 
         // ---------- Element ----------
         const $ = id => document.getElementById(id);
@@ -932,7 +1201,6 @@
         const colsInput = $('cols-input');
         const rowsLabel = $('rows-label');
         const colsLabel = $('cols-label');
-        const tavleSelect = $('tavle-select');
         const dorWallSelect = $('dor-wall-select');
         const dorPosSelect = $('dor-pos-select');
         const dor2WallSelect = $('dor2-wall-select');
@@ -958,7 +1226,10 @@
         const addStudentInput = $('add-student-input');
         const classNameInput = $('class-name-input');
         const savedSelect = $('saved-classes');
-        const startSavedSelect = $('start-saved-select');
+        const avoidToggle = $('avoid-last');
+        const ruleSearch = $('rule-search');
+        const historySelect = $('history-select');
+        const saveStatus = $('save-status');
         const storageStatus = $('storage-status');
 
         // ---------- Hendingar ----------
@@ -972,35 +1243,62 @@
         });
         $('restart-button').addEventListener('click', clearAll);
         $('init-button').addEventListener('click', initMap);
-        $('generate-button').addEventListener('click', () => {
-            if (manualEdits && !confirm('Du har flytta elevar sjølv. Ei ny trekking overskriv desse justeringane — hald fram?')) return;
-            snapshot();
-            generateAssignment();
-            manualEdits = false;
-            renderAll();
-        });
+        $('generate-button').addEventListener('click', () => redraw());
         $('print-button').addEventListener('click', () => window.print());
         $('png-button').addEventListener('click', exportPNG);
-        $('add-rule-button').addEventListener('click', addRule);
+        $('add-rule-button').addEventListener('click', e => {
+            const members = [...rulePicker.querySelectorAll('input:checked')].map(cb => +cb.value);
+            if (addRuleWith(ruleType.value, members, e.currentTarget)) {
+                rulePicker.querySelectorAll('input:checked').forEach(cb => cb.checked = false);
+                ruleSearch.value = '';
+                applyRuleFilter();
+            }
+        });
+        ['apart', 'saman'].forEach(type => {
+            $(`map-rule-${type}`).addEventListener('click', e => {
+                if (addRuleWith(type, [...ruleSel], e.currentTarget)) { ruleSel.clear(); renderAll(); }
+            });
+        });
+        document.querySelectorAll('#tavle-actions .seg-btn').forEach(b => {
+            b.addEventListener('click', () => toggleTavle(b.dataset.wall));
+        });
+        ruleSearch.addEventListener('input', applyRuleFilter);
+        avoidToggle.addEventListener('change', renderAll);
         $('empty-class-button').addEventListener('click', () => startWith([]));
         $('add-student-button').addEventListener('click', addFromInput);
         addStudentInput.addEventListener('keydown', e => {
             if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); addFromInput(); }
         });
-        classNameInput.addEventListener('input', updateSummaries);
+        classNameInput.addEventListener('input', () => { updateTitle(); updateSaveStatus(); scheduleAutosave(); });
+        classNameInput.addEventListener('keydown', e => { if (e.key === 'Enter') saveClass(); });
         $('save-class-button').addEventListener('click', saveClass);
         $('export-class-button').addEventListener('click', exportClass);
         $('import-class-button').addEventListener('click', () => $('import-file').click());
+        $('import-start-button').addEventListener('click', () => $('import-file').click());
         $('import-file').addEventListener('change', e => {
             const file = e.target.files[0];
             if (file) importClass(file);
             e.target.value = '';
         });
-        $('load-class-button').addEventListener('click', () => { if (savedSelect.value) loadClass(savedSelect.value); });
-        $('start-load-button').addEventListener('click', () => { if (startSavedSelect.value) loadClass(startSavedSelect.value); });
+        $('load-class-button').addEventListener('click', () => {
+            if (!savedSelect.value) return;
+            if (isDirty() && !confirm('Klassen har endringar som ikkje er lagra. Hente ein annan klasse likevel?')) return;
+            loadClass(savedSelect.value);
+            $('more-menu').open = false;
+        });
         $('delete-class-button').addEventListener('click', () => {
             const name = savedSelect.value;
             if (name && confirm(`Slette den lagra klassen «${name}»?`)) deleteClass(name);
+        });
+        $('history-load-button').addEventListener('click', () => {
+            if (historySelect.value === '') return;
+            showHistory(+historySelect.value);
+            $('more-menu').open = false;
+        });
+        // Menyen lukkar seg når du klikkar utanfor
+        document.addEventListener('click', e => {
+            const menu = $('more-menu');
+            if (menu.open && !menu.contains(e.target)) menu.open = false;
         });
 
         function addFromInput() {
@@ -1008,25 +1306,47 @@
             if (n > 0) addStudentInput.value = '';
         }
 
+        // ---------- Ny trekking: éin felles veg ----------
+        // Alt som trekkjer kartet på nytt går gjennom her, slik at læraren alltid
+        // blir spurd fyrst når han har flytta elevar sjølv, og alltid kan angre.
+        function redraw(question, mutate) {
+            if (manualEdits && !confirm(question || 'Du har flytta elevar sjølv. Ei ny trekking overskriv desse justeringane. Vil du halde fram?')) return false;
+            snapshot();
+            if (mutate) mutate();
+            generateAssignment();
+            manualEdits = false;
+            mapDate = new Date().toISOString();
+            renderAll();
+            return true;
+        }
+
+        // Rommet er endra, men elevane skal bli sitjande. Berre dei som mista
+        // plassen sin blir flytta til ein ledig plass.
+        function reseat() {
+            layout = computeLayout();
+            const finst = new Set(activeSeats().map(s => s.id));
+            Object.keys(assignment).forEach(sid => { if (!finst.has(sid)) delete assignment[sid]; });
+            placeUnseated();
+            renderAll();
+        }
+
         document.querySelectorAll('.preset-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                if (preset !== 'custom') presetDims[preset] = { rows: +rowsInput.value, cols: +colsInput.value };
-                preset = btn.dataset.preset;
-                updatePresetUI();
-                disabledSeats.clear();
-                clearUndo();
-                manualEdits = false;
-                generateAssignment();
-                renderAll();
+                if (btn.dataset.preset === preset) return;
+                redraw('Du har flytta elevar sjølv. Byte av romtype trekkjer kartet på nytt. Vil du halde fram?', () => {
+                    if (preset !== 'custom') presetDims[preset] = { rows: +rowsInput.value, cols: +colsInput.value };
+                    preset = btn.dataset.preset;
+                    updatePresetUI();
+                    disabledSeats.clear();
+                });
             });
         });
 
         function updatePresetUI() {
             const custom = preset === 'custom';
+            document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === preset));
             customBox.classList.toggle('hidden', !custom);
-            document.querySelectorAll('.dim-item').forEach(el => el.style.display = custom ? 'none' : '');
+            document.querySelectorAll('.dim-item').forEach(el => el.classList.toggle('hidden', custom));
             if (!custom) {
                 rowsInput.value = presetDims[preset].rows;
                 colsInput.value = presetDims[preset].cols;
@@ -1037,48 +1357,69 @@
                 const rows = Math.max(1, Math.ceil(Math.max(students.length, 1) / 6));
                 customInput.value = Array.from({ length: rows }, () => '3+3').join('\n');
             }
+            lastCustomKey = JSON.stringify(parseCustomSpec());
         }
 
+        // Eige rom: vent til læraren har skrive ferdig, og gjer berre noko
+        // når sjølve oppsettet er endra (ikkje ved mellomrom og halvskrivne linjer)
+        let customTimer = null;
         customInput.addEventListener('input', () => {
-            disabledSeats.clear();
-            clearUndo();
-            manualEdits = false;
-            generateAssignment();
-            renderAll();
+            clearTimeout(customTimer);
+            customTimer = setTimeout(() => {
+                const key = JSON.stringify(parseCustomSpec());
+                if (key === lastCustomKey) { scheduleAutosave(); return; }
+                snapshot();
+                lastCustomKey = key;
+                reseat();
+            }, 400);
         });
         [rowsInput, colsInput].forEach(inp => inp.addEventListener('change', () => {
             inp.value = Math.max(1, Math.min(12, +inp.value || 1));
-            clearUndo();
-            manualEdits = false;
-            generateAssignment();
-            renderAll();
+            snapshot();
+            reseat();
         }));
-        [tavleSelect, dorWallSelect, dorPosSelect, dor2WallSelect, dor2PosSelect].forEach(sel => sel.addEventListener('change', renderAll));
+        // Desse to styrer korleis elevane blir fordelte, og krev difor ny trekking
         [maxPerBordSelect, ingenAleineToggle].forEach(el => el.addEventListener('change', () => {
-            clearUndo();
-            manualEdits = false;
-            generateAssignment();
-            renderAll();
+            const ok = redraw('Du har flytta elevar sjølv. Denne innstillinga trekkjer kartet på nytt. Vil du halde fram?');
+            if (!ok && lastRoom) {
+                maxPerBordSelect.value = lastRoom.maxPerBord;
+                ingenAleineToggle.checked = lastRoom.ingenAleine;
+            }
         }));
         showLastToggle.addEventListener('change', renderAll);
         editSeg.querySelectorAll('.seg-btn').forEach(btn => {
             btn.addEventListener('click', () => setEditMode(btn.dataset.edit));
         });
 
-        function setEditMode(mode) {
+        const MODE_HINTS = {
+            move: 'Dra ein elev til eit anna bord, eller klikk på to bord for å byte plass.',
+            rule: 'Klikk på to eller fleire elevar, og vel så kva regel som skal gjelde.',
+            seat: 'Klikk på ein plass for å krysse han ut, eller inn att.',
+            unit: 'Klikk i kartet for å krysse ut heile bordet, til dømes der eit bord fysisk manglar.',
+            dor: 'Vel kva vegger som har tavle. Klikk på ein markert stad langs veggen for å setje inn eller fjerne ei dør (høgst to).'
+        };
+        const isCrossMode = () => editMode === 'seat' || editMode === 'unit';
+
+        function setEditMode(mode, render = true) {
             editMode = mode;
-            editSeg.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.edit === mode));
-            document.body.classList.toggle('edit-mode', mode !== 'off');
-            editHint.textContent = mode === 'off'
-                ? '💡 Dra ein elev til eit anna bord, eller klikk på to bord for å byte plass.'
-                : (mode === 'unit'
-                    ? '✏️ Klikk i kartet for å krysse ut heile bordet — t.d. der eit bord fysisk manglar.'
-                    : '✏️ Klikk på ein plass for å krysse han ut, eller inn att.');
+            editSeg.querySelectorAll('.seg-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.edit === mode);
+                b.setAttribute('aria-pressed', b.dataset.edit === mode);
+            });
+            document.body.classList.toggle('edit-mode', isCrossMode());
+            editHint.textContent = MODE_HINTS[mode];
             selected = null;
-            renderAll();
+            ruleSel.clear();
+            if (render) renderAll();
         }
-        titleInput.addEventListener('input', updateTitle);
-        window.addEventListener('resize', () => { if (!step2Container.classList.contains('hidden') && !printFit) renderMap(); });
+        titleInput.addEventListener('input', () => { updateTitle(); updateSaveStatus(); scheduleAutosave(); });
+        let resizeFrame = null;
+        window.addEventListener('resize', () => {
+            if (step2Container.classList.contains('hidden') || printFit) return;
+            cancelAnimationFrame(resizeFrame);
+            resizeFrame = requestAnimationFrame(() => renderMap());
+        });
+        window.addEventListener('pagehide', autosaveNow);
 
         // Skaler kartet til papiret medan det blir skrive ut (liggande, konservativt for A4 og Letter)
         window.addEventListener('beforeprint', () => {
@@ -1109,7 +1450,7 @@
         }
 
         function parseNameList(lines) {
-            const names = lines.map((line, index) => {
+            const names = lines.map(line => {
                 const name = line.trim();
                 if (!name) return null;
                 const parts = name.split(/\s+/);
@@ -1154,6 +1495,7 @@
         // Vis berre fornamn; legg til initialar når fleire deler fornamn.
         // Må reknast på nytt kvar gong lista endrar seg.
         function refreshNames() {
+            stuMap = new Map(students.map(s => [s.id, s]));
             const counts = {};
             students.forEach(s => { counts[s.firstName] = (counts[s.firstName] || 0) + 1; });
             students.forEach(s => {
@@ -1178,6 +1520,8 @@
         }
 
         // ---------- Elevlista ----------
+        const fullName = s => `${s.firstName}${s.lastName ? ' ' + s.lastName : ''}`;
+
         function addStudents(text) {
             const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
             if (lines.length === 0) return 0;
@@ -1186,6 +1530,7 @@
                 students.push({ id: nextStudentId++, firstName, lastName });
             });
             afterRosterChange();
+            rosterEl.scrollTop = rosterEl.scrollHeight;
             return lines.length;
         }
 
@@ -1194,26 +1539,32 @@
             Object.keys(assignment).forEach(sid => { if (assignment[sid] === id) delete assignment[sid]; });
             rules.forEach(r => { r.members = r.members.filter(m => m !== id); });
             rules = rules.filter(r => r.members.length >= 2);
+            ruleSel.delete(id);
             afterRosterChange();
         }
 
-        function renameStudent(id, text) {
-            const stu = students.find(s => s.id === id);
-            const { firstName, lastName } = splitName(text);
-            if (!stu || !firstName) { renderRoster(); return; }
+        // Namnet blir retta på staden. Lista blir ikkje bygd på nytt, så fokus
+        // og rulleposisjon står i ro medan læraren rettar fleire namn etter kvarandre.
+        function renameStudent(id, input) {
+            const stu = stuMap.get(id);
+            if (!stu) return;
+            const { firstName, lastName } = splitName(input.value);
+            if (!firstName) { input.value = fullName(stu); return; }
+            if (firstName === stu.firstName && lastName === stu.lastName) { input.value = fullName(stu); return; }
             stu.firstName = firstName;
             stu.lastName = lastName;
-            afterRosterChange();
+            input.value = fullName(stu);
+            afterRosterChange(false);
         }
 
-        function afterRosterChange() {
+        function afterRosterChange(rebuildRoster = true) {
             clearUndo();
             refreshNames();
             growRoomToFit();
             placeUnseated();
             populateRulePicker();
             renderRuleChips();
-            renderRoster();
+            if (rebuildRoster) renderRoster();
             renderAll();
         }
 
@@ -1251,40 +1602,58 @@
         }
 
         function renderRoster() {
+            const top = rosterEl.scrollTop;
             rosterEl.innerHTML = '';
             students.forEach(stu => {
                 const row = document.createElement('div');
                 row.className = 'roster-item';
                 const input = document.createElement('input');
                 input.type = 'text';
-                input.value = `${stu.firstName}${stu.lastName ? ' ' + stu.lastName : ''}`;
-                input.addEventListener('change', () => renameStudent(stu.id, input.value));
-                input.addEventListener('keydown', e => { if (e.key === 'Enter') input.blur(); });
+                input.value = fullName(stu);
+                input.setAttribute('aria-label', 'Namn på eleven');
+                input.addEventListener('change', () => renameStudent(stu.id, input));
+                input.addEventListener('keydown', e => {
+                    if (e.key !== 'Enter') return;
+                    e.preventDefault();
+                    const next = row.nextElementSibling;
+                    (next ? next.querySelector('input') : addStudentInput).focus();
+                });
                 const del = document.createElement('button');
                 del.className = 'roster-del';
-                del.textContent = '✕';
-                del.title = `Fjern ${stu.formattedName}`;
+                del.tabIndex = -1;   // Tab skal gå frå namn til namn
+                del.textContent = '×';
+                del.title = 'Fjern eleven';
+                del.setAttribute('aria-label', 'Fjern eleven');
                 del.addEventListener('click', () => removeStudent(stu.id));
                 row.append(input, del);
                 rosterEl.appendChild(row);
             });
+            rosterEl.scrollTop = top;
         }
 
         function initMap() {
-            errorMessage.classList.add('hidden');
+            hideError();
+            const anchor = $('init-button');
             const rawText = studentListInput.value.trim();
-            if (rawText === '') { showError("Lista kan ikkje vere tom."); return; }
+            if (rawText === '') { showError("Lista kan ikkje vere tom.", anchor); return; }
             const lines = rawText.split('\n').filter(l => l.trim() !== '');
             let parsed;
             try {
                 parsed = inputMode === 'visma' ? parseStudentList(lines) : parseNameList(lines);
-            } catch (e) { showError(e.message); return; }
-            if (parsed.length === 0) { showError("Fann ingen gyldige namn i lista. Sjekk formatet."); return; }
+            } catch (e) { showError(e.message, anchor); return; }
+            if (parsed.length === 0) { showError("Fann ingen gyldige namn i lista. Sjekk formatet.", anchor); return; }
             startWith(parsed);
         }
 
+        function showStep(nr) {
+            step1Container.classList.toggle('hidden', nr !== 1);
+            step2Container.classList.toggle('hidden', nr !== 2);
+            $('savebar').classList.toggle('hidden', nr !== 2);
+            document.body.classList.toggle('step2', nr === 2);
+        }
+
         function startWith(list) {
-            errorMessage.classList.add('hidden');
+            hideError();
             students = list;
             refreshNames();
 
@@ -1299,28 +1668,39 @@
             presetDims.hestesko.rows = Math.max(1, Math.ceil((n - presetDims.hestesko.cols) / 2)); // per side
             updatePresetUI();
 
-            step1Container.classList.add('hidden');
-            step2Container.classList.remove('hidden');
             rules = [];
             disabledSeats.clear();
             assignment = {};
+            mapHistory = [];
+            loadedName = '';
+            lastSavedJson = null;
+            classNameInput.value = '';
+            titleInput.value = '';
+            mapDate = new Date().toISOString();
             clearUndo();
             manualEdits = false;
+            showStep(2);
             populateRulePicker();
             renderRuleChips();
             renderRoster();
-            updateTitle();
+            refreshHistorySelect();
             if (students.length > 0) generateAssignment();
-            ['panel-rom', 'panel-klasse', 'panel-reglar'].forEach(id => $(id).open = false);
-            renderAll();
-            if (students.length === 0) {
-                $('panel-klasse').open = true;
-                addStudentInput.focus();
-            }
+            // Ny klasse: rommet er det fyrste som skal setjast opp. Tom klasse: namna fyrst.
+            $('panel-rom').open = students.length > 0;
+            $('panel-klasse').open = students.length === 0;
+            $('panel-reglar').open = false;
+            setEditMode('move');
+            if (students.length === 0) addStudentInput.focus();
         }
 
+        // Til startsida. Arbeidet blir ikkje kasta utan at læraren har sagt ja.
         function clearAll() {
+            if (isDirty() && !confirm('Klassen har endringar som ikkje er lagra. Gå til startsida likevel?')) return;
             students = []; rules = []; assignment = {}; selected = null;
+            mapHistory = [];
+            loadedName = '';
+            lastSavedJson = null;
+            refreshNames();
             disabledSeats.clear();
             clearUndo();
             manualEdits = false;
@@ -1329,12 +1709,16 @@
             classNameInput.value = '';
             maxPerBordSelect.value = '0';
             ingenAleineToggle.checked = false;
+            avoidToggle.checked = false;
             addStudentInput.value = '';
-            setEditMode('off');
+            ruleSearch.value = '';
+            $('more-menu').open = false;
+            try { localStorage.removeItem(SESSION_KEY); } catch (e) { /* lagring blokkert */ }
+            clearTimeout(autosaveTimer);
+            hideError();
+            showStep(1);
+            setEditMode('move', false);
             renderRoster();
-            errorMessage.classList.add('hidden');
-            step2Container.classList.add('hidden');
-            step1Container.classList.remove('hidden');
             inputMode = 'namneliste';
             document.querySelectorAll('.input-tab').forEach(t => t.classList.remove('active'));
             document.querySelector('.input-tab[data-mode="namneliste"]').classList.add('active');
@@ -1343,10 +1727,16 @@
             studentListInput.focus();
         }
 
-        function showError(message) {
+        // Feilmeldinga blir vist ved sida av det som utløyste ho, ikkje nedst på sida
+        function showError(message, anchor) {
+            const host = anchor
+                ? (anchor.closest('.menu-row, .button-row, .rule-form, .map-toolbar, .topbar') || anchor)
+                : (step2Container.classList.contains('hidden') ? $('start-buttons') : $('error-home'));
+            host.insertAdjacentElement('afterend', errorMessage);
             errorMessage.textContent = message;
             errorMessage.classList.remove('hidden');
         }
+        function hideError() { errorMessage.classList.add('hidden'); }
 
         // ---------- Lagring i nettlesaren ----------
         function loadStore() {
@@ -1359,50 +1749,217 @@
             catch (e) { return false; }
         }
 
+        const DATE_LOCALES = ['nn-NO', 'nb-NO'];
+        function fmtDate(iso) {
+            const d = iso ? new Date(iso) : new Date();
+            return (isNaN(d) ? new Date() : d).toLocaleDateString(DATE_LOCALES, { day: 'numeric', month: 'long', year: 'numeric' });
+        }
+        function fmtDateTime(iso) {
+            const d = new Date(iso);
+            if (isNaN(d)) return 'utan dato';
+            return d.toLocaleString(DATE_LOCALES, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        }
+
         function refreshSavedLists() {
-            const names = Object.keys(loadStore()).sort((a, b) => a.localeCompare(b, 'nn'));
-            [savedSelect, startSavedSelect].forEach(sel => {
-                sel.innerHTML = '';
-                if (names.length === 0) {
-                    const opt = document.createElement('option');
-                    opt.textContent = 'Ingen lagra klassar';
-                    opt.value = '';
-                    sel.appendChild(opt);
-                    return;
-                }
-                names.forEach(n => {
-                    const opt = document.createElement('option');
-                    opt.value = n; opt.textContent = n;
-                    sel.appendChild(opt);
-                });
+            const store = loadStore();
+            const names = Object.keys(store).sort((a, b) => a.localeCompare(b, 'nn'));
+            savedSelect.innerHTML = '';
+            const cards = $('saved-cards');
+            cards.innerHTML = '';
+            if (names.length === 0) {
+                const opt = document.createElement('option');
+                opt.textContent = 'Ingen lagra klassar';
+                opt.value = '';
+                savedSelect.appendChild(opt);
+            }
+            names.forEach(n => {
+                const opt = document.createElement('option');
+                opt.value = n; opt.textContent = n;
+                savedSelect.appendChild(opt);
+
+                // Startsida: éin knapp per lagra klasse
+                const rec = store[n] || {};
+                const card = document.createElement('button');
+                card.className = 'saved-card';
+                const title = document.createElement('strong');
+                title.textContent = n;
+                const meta = document.createElement('span');
+                const count = (rec.students || []).length;
+                meta.textContent = `${count} ${count === 1 ? 'elev' : 'elevar'}`
+                    + (rec.savedAt ? `, lagra ${fmtDate(rec.savedAt)}` : '');
+                card.append(title, meta);
+                card.addEventListener('click', () => loadClass(n));
+                cards.appendChild(card);
             });
+            if (loadedName && names.includes(loadedName)) savedSelect.value = loadedName;
             $('saved-on-start').classList.toggle('hidden', names.length === 0);
+        }
+
+        function readRoom() {
+            return {
+                preset, rows: rowsInput.value, cols: colsInput.value, custom: customInput.value,
+                tavle: tavler[0] || 'none', tavler: [...tavler],
+                dor1: dorWallSelect.value, dor1pos: dorPosSelect.value,
+                dor2: dor2WallSelect.value, dor2pos: dor2PosSelect.value,
+                disabled: [...disabledSeats], showLast: showLastToggle.checked,
+                maxPerBord: maxPerBordSelect.value, ingenAleine: ingenAleineToggle.checked,
+                unngaSist: avoidToggle.checked
+            };
+        }
+
+        function applyRoom(room) {
+            preset = room.preset || 'par';
+            // Legg dei lagra måla inn i presetDims, elles overskriv updatePresetUI dei
+            if (preset !== 'custom' && room.rows && room.cols) {
+                presetDims[preset] = { rows: +room.rows, cols: +room.cols };
+            }
+            customInput.value = room.custom || '';
+            // Eldre lagringar har éi tavle (room.tavle), nyare ei liste (room.tavler)
+            tavler = Array.isArray(room.tavler) ? room.tavler.filter(w => WALLS.includes(w))
+                   : [WALLS.includes(room.tavle) ? room.tavle : 'top'];
+            dorWallSelect.value = room.dor1 || 'top';
+            dorPosSelect.value = room.dor1pos || 'end';
+            dor2WallSelect.value = room.dor2 || 'none';
+            dor2PosSelect.value = room.dor2pos || 'start';
+            showLastToggle.checked = !!room.showLast;
+            maxPerBordSelect.value = room.maxPerBord || '0';
+            ingenAleineToggle.checked = !!room.ingenAleine;
+            avoidToggle.checked = !!room.unngaSist;
+            disabledSeats = new Set(room.disabled || []);
+            updatePresetUI();
         }
 
         // Same postformat blir brukt både til lagring i nettlesaren og til fil,
         // slik at ein eksportert klasse kan hentast inn kvar som helst.
+        // Reglar, plassering og historikk viser til posisjon i elevlista.
         function buildRecord() {
             const index = new Map(students.map((s, i) => [s.id, i]));
             return {
                 students: students.map(s => ({ f: s.firstName, l: s.lastName })),
                 rules: rules.map(r => ({ type: r.type, members: r.members.map(m => index.get(m)) })),
                 seating: Object.entries(assignment).map(([sid, stu]) => [sid, index.get(stu)]),
-                room: {
-                    preset, rows: rowsInput.value, cols: colsInput.value, custom: customInput.value,
-                    tavle: tavleSelect.value,
-                    dor1: dorWallSelect.value, dor1pos: dorPosSelect.value,
-                    dor2: dor2WallSelect.value, dor2pos: dor2PosSelect.value,
-                    disabled: [...disabledSeats], showLast: showLastToggle.checked,
-                    maxPerBord: maxPerBordSelect.value, ingenAleine: ingenAleineToggle.checked
-                },
+                room: readRoom(),
                 title: titleInput.value,
+                drawnAt: mapDate,
+                history: mapHistory.map(h => ({
+                    date: h.date,
+                    room: h.room,
+                    seating: h.seating.map(([sid, stu]) => [sid, index.get(stu)]).filter(p => p[1] !== undefined),
+                    pairs: h.pairs.map(k => k.split('|').map(n => index.get(+n)))
+                        .filter(p => p[0] !== undefined && p[1] !== undefined)
+                })),
                 savedAt: new Date().toISOString()
             };
         }
 
+        // Fingeravtrykk av alt som blir lagra. Blir brukt til å sjå om noko er endra.
+        function stateKey() {
+            const r = buildRecord();
+            delete r.savedAt;
+            return JSON.stringify(r) + '|' + classNameInput.value.trim();
+        }
+        function isDirty() {
+            return !step2Container.classList.contains('hidden') && students.length > 0 && stateKey() !== lastSavedJson;
+        }
+        function updateSaveStatus() {
+            let text = '', warn = false;
+            if (students.length > 0) {
+                if (lastSavedJson === null) { text = 'Ikkje lagra'; warn = true; }
+                else if (stateKey() !== lastSavedJson) { text = 'Ulagra endringar'; warn = true; }
+                else text = 'Lagra';
+            }
+            saveStatus.textContent = text;
+            saveStatus.classList.toggle('warn', warn);
+        }
+
+        // Økta blir skriven til nettlesaren etter kvar endring, slik at ei lukka
+        // fane eller ei omlasting ikkje kostar læraren arbeidet.
+        let autosaveTimer = null;
+        function scheduleAutosave() {
+            clearTimeout(autosaveTimer);
+            autosaveTimer = setTimeout(autosaveNow, 300);
+        }
+        function autosaveNow() {
+            if (step2Container.classList.contains('hidden')) return;
+            try {
+                localStorage.setItem(SESSION_KEY, JSON.stringify({
+                    name: classNameInput.value.trim(), loadedName, savedKey: lastSavedJson, record: buildRecord()
+                }));
+            } catch (e) { /* lagring blokkert */ }
+        }
+        function restoreSession() {
+            let s = null;
+            try { s = JSON.parse(localStorage.getItem(SESSION_KEY)); } catch (e) { s = null; }
+            if (!s || !s.record || !Array.isArray(s.record.students)) return false;
+            applyRecord(s.name || '', s.record);
+            loadedName = s.loadedName || '';
+            lastSavedJson = typeof s.savedKey === 'string' ? s.savedKey : null;
+            if (students.length === 0) $('panel-klasse').open = true;
+            refreshSavedLists();
+            updateSaveStatus();
+            return true;
+        }
+
+        // Nabopara i kartet slik det står no, som nøklar «a|b»
+        function currentPairs() {
+            const seen = new Set();
+            Object.entries(assignment).forEach(([sid, stu]) => {
+                (layout.neighbors[sid] || []).forEach(n => {
+                    const other = assignment[n];
+                    if (other !== undefined) seen.add(pairKey(stu, other));
+                });
+            });
+            return [...seen];
+        }
+        const seatingKey = seating => JSON.stringify(seating.map(([sid, stu]) => `${sid}=${stu}`).sort());
+
+        // Ta vare på kartet i historikken (dei fem siste). Same kart to gonger blir éi line.
+        function pushHistory() {
+            const seating = Object.entries(assignment);
+            if (seating.length === 0) return;
+            layout = computeLayout();
+            const key = seatingKey(seating);
+            if (mapHistory[0] && mapHistory[0].key === key) return;
+            mapHistory.unshift({ date: mapDate, room: readRoom(), seating, pairs: currentPairs(), key });
+            mapHistory = mapHistory.slice(0, 5);
+        }
+
+        function refreshHistorySelect() {
+            historySelect.innerHTML = '';
+            if (mapHistory.length === 0) {
+                const opt = document.createElement('option');
+                opt.value = ''; opt.textContent = 'Ingen tidlegare kart';
+                historySelect.appendChild(opt);
+            }
+            mapHistory.forEach((h, i) => {
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = fmtDateTime(h.date) + (i === 0 ? ' (sist lagra)' : '');
+                historySelect.appendChild(opt);
+            });
+            $('history-load-button').disabled = mapHistory.length === 0;
+        }
+
+        // Vis eit tidlegare kart. Kan angrast som alt anna.
+        function showHistory(i) {
+            const h = mapHistory[i];
+            if (!h) return;
+            hideError();
+            snapshot();
+            applyRoom(Object.assign(readRoom(), h.room));
+            layout = computeLayout();
+            const finst = new Set(activeSeats().map(s => s.id));
+            assignment = {};
+            h.seating.forEach(([sid, stu]) => { if (finst.has(sid) && stuMap.has(stu)) assignment[sid] = stu; });
+            manualEdits = false;
+            mapDate = h.date;
+            renderAll();
+        }
+
         function exportClass() {
-            errorMessage.classList.add('hidden');
-            if (students.length === 0) { showError("Klassen er tom."); return; }
+            hideError();
+            const anchor = $('export-class-button');
+            if (students.length === 0) { showError("Klassen er tom.", anchor); return; }
             const name = classNameInput.value.trim() || 'klassekart';
             const record = buildRecord();
             record.namn = name;
@@ -1413,24 +1970,26 @@
             a.download = `${slugify(name)}-${new Date().toISOString().slice(0, 10)}.json`;
             a.click();
             URL.revokeObjectURL(url);
-            storageStatus.textContent = `⬇️ «${name}» eksportert som fil.`;
+            storageStatus.textContent = `«${name}» eksportert som fil.`;
         }
 
         function importClass(file) {
-            errorMessage.classList.add('hidden');
+            hideError();
+            const anchor = step2Container.classList.contains('hidden') ? $('import-start-button') : $('import-class-button');
             const reader = new FileReader();
             reader.onload = () => {
                 let record;
                 try { record = JSON.parse(reader.result); }
-                catch (e) { showError("Fila kunne ikkje lesast — er det ei klassekart-fil?"); return; }
+                catch (e) { showError("Fila kunne ikkje lesast. Er det ei klassekart-fil?", anchor); return; }
                 if (!record || !Array.isArray(record.students) || record.students.length === 0) {
-                    showError("Fila inneheld ingen elevar — er det ei klassekart-fil?"); return;
+                    showError("Fila inneheld ingen elevar. Er det ei klassekart-fil?", anchor); return;
                 }
+                if (isDirty() && !confirm('Klassen har endringar som ikkje er lagra. Hente inn fila likevel?')) return;
                 const name = record.namn || file.name.replace(/\.json$/i, '');
                 applyRecord(name, record);
-                storageStatus.textContent = `⬆️ «${name}» henta frå fil. Trykk «Lagre klasse» for å ta vare på han her.`;
+                storageStatus.textContent = `«${name}» henta frå fil. Trykk «Lagre» for å ta vare på han i denne nettlesaren.`;
             };
-            reader.onerror = () => showError("Klarte ikkje å lese fila.");
+            reader.onerror = () => showError("Klarte ikkje å lese fila.", anchor);
             reader.readAsText(file);
         }
 
@@ -1439,29 +1998,44 @@
         }
 
         function saveClass() {
-            errorMessage.classList.add('hidden');
+            hideError();
+            const anchor = $('save-class-button');
             const name = classNameInput.value.trim();
-            if (!name) { showError("Gje klassen eit namn før du lagrar."); return; }
-            if (students.length === 0) { showError("Klassen er tom."); return; }
-            // Reglar og plassering blir lagra med posisjon i lista, så id-ane kan byggast på nytt
-            const record = buildRecord();
+            if (!name) { showError("Gje klassen eit namn før du lagrar.", anchor); classNameInput.focus(); return; }
+            if (students.length === 0) { showError("Klassen er tom.", anchor); return; }
             const store = loadStore();
-            store[name] = record;
-            if (!writeStore(store)) { showError("Nettlesaren tillèt ikkje lagring her (privat vindauge eller full lagring)."); return; }
+            if (store[name] && name !== loadedName
+                && !confirm(`Det finst alt ein lagra klasse som heiter «${name}». Vil du skrive over han?`)) return;
+            pushHistory();
+            store[name] = buildRecord();
+            if (!writeStore(store)) {
+                showError("Nettlesaren tillèt ikkje lagring her (privat vindauge eller full lagring).", anchor);
+                return;
+            }
+            loadedName = name;
+            lastSavedJson = stateKey();
             refreshSavedLists();
-            savedSelect.value = name;
-            storageStatus.textContent = `✅ «${name}» lagra ${new Date().toLocaleString('nn-NO')}.`;
+            refreshHistorySelect();
+            storageStatus.textContent = `«${name}» lagra ${new Date().toLocaleString(DATE_LOCALES)}.`;
+            updateSummaries();
+            updateSaveStatus();
+            autosaveNow();
         }
 
         function loadClass(name) {
-            errorMessage.classList.add('hidden');
+            hideError();
             const record = loadStore()[name];
             if (!record) { showError("Fann ikkje den lagra klassen."); return; }
             applyRecord(name, record);
-            storageStatus.textContent = `📂 «${name}» henta.`;
+            loadedName = name;
+            lastSavedJson = stateKey();
+            refreshSavedLists();
+            storageStatus.textContent = `«${name}» henta.`;
+            updateSaveStatus();
         }
 
         function applyRecord(name, record) {
+            hideError();
             // Den gamle plasseringa peikar på elevar som forsvinn no, og alt som
             // blir teikna før den nye er bygd, ville slå opp på tomme id-ar
             assignment = {};
@@ -1473,45 +2047,37 @@
                 .map(r => ({ type: r.type, members: r.members.map(byIndex).filter(m => m !== undefined) }))
                 .filter(r => r.members.length >= 2);
 
-            const room = record.room || {};
-            preset = room.preset || 'par';
-            document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === preset));
-            // Legg dei lagra måla inn i presetDims, elles overskriv updatePresetUI dei
-            if (preset !== 'custom' && room.rows && room.cols) {
-                presetDims[preset] = { rows: +room.rows, cols: +room.cols };
-            }
-            customInput.value = room.custom || '';
-            tavleSelect.value = room.tavle || 'top';
-            dorWallSelect.value = room.dor1 || 'top';
-            dorPosSelect.value = room.dor1pos || 'end';
-            dor2WallSelect.value = room.dor2 || 'none';
-            dor2PosSelect.value = room.dor2pos || 'start';
-            showLastToggle.checked = !!room.showLast;
-            maxPerBordSelect.value = room.maxPerBord || '0';
-            ingenAleineToggle.checked = !!room.ingenAleine;
-            disabledSeats = new Set(room.disabled || []);
+            applyRoom(record.room || {});
             titleInput.value = record.title || '';
-            updatePresetUI();
-
-            step1Container.classList.add('hidden');
-            step2Container.classList.remove('hidden');
             classNameInput.value = name;
+            mapDate = record.drawnAt || record.savedAt || new Date().toISOString();
+            mapHistory = (Array.isArray(record.history) ? record.history : []).slice(0, 5).map(h => {
+                const seating = (h.seating || []).map(([sid, i]) => [sid, byIndex(i)]).filter(p => p[1] !== undefined);
+                const pairs = (h.pairs || []).map(([a, b]) => [byIndex(a), byIndex(b)])
+                    .filter(p => p[0] !== undefined && p[1] !== undefined)
+                    .map(p => pairKey(p[0], p[1]));
+                return { date: h.date, room: h.room || {}, seating, pairs, key: seatingKey(seating) };
+            });
+            loadedName = '';
+            lastSavedJson = null;
             clearUndo();
             manualEdits = false;
+            showStep(2);
             populateRulePicker();
             renderRuleChips();
             renderRoster();
-            updateTitle();
-            setEditMode('off');
+            setEditMode('move', false);
 
             layout = computeLayout();
             const seatExists = new Set(layout.seats.map(s => s.id));
-            assignment = {};
             (record.seating || []).forEach(([sid, i]) => {
                 const id = byIndex(i);
                 if (id !== undefined && seatExists.has(sid) && !disabledSeats.has(sid)) assignment[sid] = id;
             });
             if (Object.keys(assignment).length === 0 && students.length > 0) generateAssignment();
+            // Klassar lagra før historikken kom: det lagra kartet er «førre kart»
+            if (!Array.isArray(record.history)) pushHistory();
+            refreshHistorySelect();
             renderAll();
         }
 
@@ -1520,8 +2086,10 @@
             const store = loadStore();
             delete store[name];
             writeStore(store);
+            if (name === loadedName) { loadedName = ''; lastSavedJson = null; }
             refreshSavedLists();
-            storageStatus.textContent = `🗑️ «${name}» sletta.`;
+            storageStatus.textContent = `«${name}» sletta.`;
+            updateSaveStatus();
         }
 
         // Les romspesifikasjonen: «2+6» blir [2, 6], tom linje blir [] (luft mellom radene)
@@ -1618,23 +2186,23 @@
 
             // Rom med luft rundt + ekstra plass til tavla
             const pad = 24, tavleSpace = 54;
-            const tavleSide = tavleSelect.value;
-            const offX = pad + (tavleSide === 'left' ? tavleSpace : 0);
-            const offY = pad + (tavleSide === 'top' ? tavleSpace : 0);
-            const roomW = maxX + 2 * pad + ((tavleSide === 'left' || tavleSide === 'right') ? tavleSpace : 0);
-            const roomH = maxY + 2 * pad + ((tavleSide === 'top' || tavleSide === 'bottom') ? tavleSpace : 0);
+            const har = side => tavler.includes(side);
+            const offX = pad + (har('left') ? tavleSpace : 0);
+            const offY = pad + (har('top') ? tavleSpace : 0);
+            const roomW = maxX + 2 * pad + (har('left') ? tavleSpace : 0) + (har('right') ? tavleSpace : 0);
+            const roomH = maxY + 2 * pad + (har('top') ? tavleSpace : 0) + (har('bottom') ? tavleSpace : 0);
             seats.forEach(s => { s.x += offX; s.y += offY; });
 
-            // Tavle: brei stripe langs valt vegg
+            // Tavler: brei stripe langs kvar valt vegg
             const tThick = 30, tInset = 16;
-            let tavle;
-            if (tavleSide === 'top' || tavleSide === 'bottom') {
-                const len = Math.max(200, roomW * 0.45);
-                tavle = { x: (roomW - len) / 2, y: tavleSide === 'top' ? tInset : roomH - tInset - tThick, w: len, h: tThick, vertical: false };
-            } else {
+            const tavleRects = tavler.map(side => {
+                if (side === 'top' || side === 'bottom') {
+                    const len = Math.max(200, roomW * 0.45);
+                    return { side, x: (roomW - len) / 2, y: side === 'top' ? tInset : roomH - tInset - tThick, w: len, h: tThick, vertical: false };
+                }
                 const len = Math.max(160, roomH * 0.45);
-                tavle = { x: tavleSide === 'left' ? tInset : roomW - tInset - tThick, y: (roomH - len) / 2, w: tThick, h: len, vertical: true };
-            }
+                return { side, x: side === 'left' ? tInset : roomW - tInset - tThick, y: (roomH - len) / 2, w: tThick, h: len, vertical: true };
+            });
 
             // Dører: små klossar på valde vegger (inntil to)
             const dLen = 74, dThick = 16;
@@ -1650,7 +2218,7 @@
                 }
             });
 
-            return { seats, neighbors, roomW, roomH, tavle, dors };
+            return { seats, neighbors, roomW, roomH, tavler: tavleRects, dors };
         }
 
         function activeSeats() {
@@ -1793,8 +2361,23 @@
             return chosen;
         }
 
+        // Kor mange nabopar i ei plassering som òg var naboar i førre kart
+        function repeatCount(placed, avoid) {
+            let n = 0;
+            Object.keys(placed).forEach(sid => {
+                (layout.neighbors[sid] || []).forEach(nb => {
+                    if (sid < nb && placed[nb] !== undefined && avoid.has(pairKey(placed[sid], placed[nb]))) n++;
+                });
+            });
+            return n;
+        }
+        function avoidSet() {
+            return avoidToggle.checked && mapHistory[0] && mapHistory[0].pairs.length
+                ? new Set(mapHistory[0].pairs) : null;
+        }
+
         function generateAssignment() {
-            errorMessage.classList.add('hidden');
+            hideError();
             layout = computeLayout();
             assignment = {};
             selected = null;
@@ -1814,10 +2397,27 @@
             // Prøv fyrst med jamt fordelte bord. Held ikkje reglane der, prøv på nytt —
             // med tak må andre forsøk halde seg innanfor taket, elles ville det bli brote.
             const reserve = tak === Infinity ? allIds : chooseSpreadSeats(allIds, clusters);
-            const placed = tryAssign(spread, clusters, singles, 1500)
-                        || tryAssign(reserve, clusters, singles, 1500);
-            if (placed) { assignment = placed; return; }
-            showError("Fann ikkje ei plassering som oppfyller alle reglane. Prøv eit anna oppsett (t.d. firarbord for grupper på 3–4), færre reglar eller fleire bord.");
+            const drawOnce = () => tryAssign(spread, clusters, singles, 1500)
+                               || tryAssign(reserve, clusters, singles, 1500);
+            let placed = drawOnce();
+            if (!placed) {
+                showError("Fann ikkje ei plassering som oppfyller alle reglane. Prøv eit anna oppsett (t.d. firarbord for grupper på 3–4), færre reglar eller fleire bord.");
+                return;
+            }
+            // «Unngå same sidemann som i førre kart»: trekk fleire gyldige kart og
+            // behald det med færrast gjentekne naboar. Ei trekking kostar ein brøkdel
+            // av eit millisekund, så dette merkast ikkje.
+            const avoid = avoidSet();
+            if (avoid) {
+                let best = repeatCount(placed, avoid);
+                for (let i = 0; i < 80 && best > 0; i++) {
+                    const cand = drawOnce();
+                    if (!cand) continue;
+                    const score = repeatCount(cand, avoid);
+                    if (score < best) { placed = cand; best = score; }
+                }
+            }
+            assignment = placed;
         }
 
         function tryAssign(seatIds, clusters, singles, attempts) {
@@ -1888,30 +2488,42 @@
 
         // ---------- Reglar ----------
         function populateRulePicker() {
+            const checked = new Set([...rulePicker.querySelectorAll('input:checked')].map(cb => +cb.value));
             rulePicker.innerHTML = '';
             students.forEach(s => {
                 const item = document.createElement('div');
                 item.className = 'picker-item';
+                item.dataset.name = fullName(s).toLowerCase();
                 const cb = document.createElement('input');
                 cb.type = 'checkbox';
                 cb.id = `pick-${s.id}`;
                 cb.value = s.id;
+                cb.checked = checked.has(s.id);
                 const lab = document.createElement('label');
                 lab.htmlFor = cb.id;
                 lab.textContent = s.formattedName || s.firstName;
                 item.append(cb, lab);
                 rulePicker.appendChild(item);
             });
+            applyRuleFilter();
         }
 
-        function addRule() {
-            errorMessage.classList.add('hidden');
-            const members = [...rulePicker.querySelectorAll('input:checked')].map(cb => +cb.value);
-            const type = ruleType.value;
-            if (members.length < 2) { showError("Kryss av minst to elevar for regelen."); return; }
+        // Søket gøymer dei som ikkje passar. Avkryssa elevar står alltid synlege.
+        function applyRuleFilter() {
+            const q = ruleSearch.value.trim().toLowerCase();
+            rulePicker.querySelectorAll('.picker-item').forEach(item => {
+                const cb = item.querySelector('input');
+                item.classList.toggle('hidden', q !== '' && !cb.checked && !item.dataset.name.includes(q));
+            });
+        }
+
+        // Felles for regelpanelet og «Lag regel» i kartet. Gjev true når regelen vart lagd til.
+        function addRuleWith(type, members, anchor) {
+            hideError();
+            if (members.length < 2) { showError("Vel minst to elevar for regelen.", anchor); return false; }
             const key = members.slice().sort((a, b) => a - b).join(',');
             if (rules.some(r => r.type === type && r.members.slice().sort((a, b) => a - b).join(',') === key)) {
-                showError("Denne regelen finst alt."); return;
+                showError("Denne regelen finst alt.", anchor); return false;
             }
             // Motstrid: same par kan ikkje både vere forbode og i same saman-klynge
             const testRules = [...rules, { type, members }];
@@ -1920,17 +2532,20 @@
             for (const pk of forbid) {
                 const [a, b] = pk.split('|').map(Number);
                 if (find(a) === find(b)) {
-                    const nA = students.find(s => s.id === a)?.formattedName || '?';
-                    const nB = students.find(s => s.id === b)?.formattedName || '?';
-                    showError(`Motstridande reglar: ${nA} og ${nB} ville fått både «saman»- og «ikkje saman»-regel.`);
-                    return;
+                    const nA = stuMap.get(a)?.formattedName || '?';
+                    const nB = stuMap.get(b)?.formattedName || '?';
+                    showError(`Motstridande reglar: ${nA} og ${nB} ville fått både «saman»- og «ikkje saman»-regel.`, anchor);
+                    return false;
                 }
             }
-            rules.push({ type, members });
-            rulePicker.querySelectorAll('input:checked').forEach(cb => cb.checked = false);
+            rules.push({ type, members: members.slice() });
             renderRuleChips();
-            generateAssignment();
-            renderAll();
+            // Kartet blir ståande om det alt held regelen. Elles trekkjer vi på nytt,
+            // og spør fyrst om læraren har flytta elevar sjølv.
+            layout = computeLayout();
+            const broten = findViolations().length > 0;
+            if (!broten || !redraw('Kartet bryt den nye regelen. Trekkje på nytt? Justeringane du har gjort sjølv, blir då overskrivne.')) renderAll();
+            return true;
         }
 
         function renderRuleChips() {
@@ -1938,12 +2553,14 @@
             rules.forEach((r, idx) => {
                 const chip = document.createElement('span');
                 chip.className = `rule-chip ${r.type}`;
-                const names = r.members.map(id => students.find(s => s.id === id)?.formattedName || '?');
-                const symbol = r.type === 'apart' ? '🚫' : '🤝';
-                chip.append(`${symbol} ${names.join(r.type === 'apart' ? ' × ' : ' + ')}`);
+                const names = r.members.map(id => stuMap.get(id)?.formattedName || '?');
+                const symbol = r.type === 'apart' ? ' ≠ ' : ' + ';
+                chip.title = r.type === 'apart' ? 'Skal ikkje sitje saman' : 'Skal sitje saman';
+                chip.append(names.join(symbol));
                 const del = document.createElement('button');
-                del.textContent = '✕';
+                del.textContent = '×';
                 del.title = 'Fjern regelen';
+                del.setAttribute('aria-label', 'Fjern regelen');
                 del.addEventListener('click', () => {
                     rules.splice(idx, 1);
                     renderRuleChips();
@@ -1959,13 +2576,13 @@
             const seatOf = {};
             Object.entries(assignment).forEach(([sid, stu]) => seatOf[stu] = sid);
             const out = [];
-            const nameOf = id => students.find(s => s.id === id)?.formattedName || '?';
+            const nameOf = id => stuMap.get(id)?.formattedName || '?';
             rules.forEach(r => {
                 if (r.type === 'apart') {
                     for (let i = 0; i < r.members.length; i++) for (let j = i + 1; j < r.members.length; j++) {
                         const sa = seatOf[r.members[i]], sb = seatOf[r.members[j]];
                         if (sa && sb && layout.neighbors[sa].includes(sb)) {
-                            out.push({ msg: `🚫 ${nameOf(r.members[i])} og ${nameOf(r.members[j])} sit saman — dei skal ikkje det.`, seats: [sa, sb] });
+                            out.push({ msg: `${nameOf(r.members[i])} og ${nameOf(r.members[j])} sit saman, men skal ikkje det.`, seats: [sa, sb] });
                         }
                     }
                 } else {
@@ -1973,7 +2590,7 @@
                     const seated = r.members.filter(m => seatOf[m]);
                     if (seated.length < r.members.length) {
                         if (seated.length > 0) {
-                            out.push({ msg: `🤝 ${names} skal sitte saman, men nokon manglar plass.`, seats: seated.map(m => seatOf[m]) });
+                            out.push({ msg: `${names} skal sitje saman, men nokon manglar plass.`, seats: seated.map(m => seatOf[m]) });
                         }
                         return;
                     }
@@ -1989,7 +2606,7 @@
                         });
                     }
                     if (visited.size < seatSet.size) {
-                        out.push({ msg: `🤝 ${names} sit ikkje samla — dei skal sitte saman.`, seats: [...seatSet] });
+                        out.push({ msg: `${names} sit ikkje samla, men skal sitje saman.`, seats: [...seatSet] });
                     }
                 }
             });
@@ -1998,14 +2615,34 @@
 
         // ---------- Teikning ----------
         function renderAll() {
-            renderMap();
+            layout = computeLayout();
+            const viols = findViolations();   // rekna éin gong, brukt tre stader
+            updateTitle();
+            renderMap(viols);
             renderTray();
-            renderViolations();
-            updateSummaries();
+            renderViolations(viols);
+            updateSummaries(viols);
+            updateToolbar();
+            lastRoom = readRoom();
+            updateSaveStatus();
+            scheduleAutosave();
+        }
+
+        function updateToolbar() {
+            $('map-rule-actions').classList.toggle('hidden', editMode !== 'rule');
+            $('tavle-actions').classList.toggle('hidden', editMode !== 'dor');
+            document.querySelectorAll('#tavle-actions .seg-btn').forEach(b => {
+                const on = tavler.includes(b.dataset.wall);
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-pressed', on);
+            });
+            const few = ruleSel.size < 2;
+            $('map-rule-apart').disabled = few;
+            $('map-rule-saman').disabled = few;
         }
 
         // Samandragslinjene skal fortelje tilstanden utan at seksjonen må opnast
-        function updateSummaries() {
+        function updateSummaries(viols = findViolations()) {
             const seats = activeSeats().length;
             const presetNamn = { rader: 'Rader', par: 'Tobord', firar: 'Firarbord',
                                  hestesko: 'Hestesko', custom: 'Eige rom' }[preset];
@@ -2013,59 +2650,135 @@
                 ? `${parseCustomSpec().filter(r => r.length).length} rader`
                 : `${rowsInput.value} × ${colsInput.value}`;
             const tak = maxPerBord();
-            let romTekst = `${presetNamn} · ${mål} · ${seats} plassar`;
-            if (tak !== Infinity) romTekst += ` · maks ${tak}`;
-            if (ingenAleineToggle.checked) romTekst += ' · ingen åleine';
+            let romTekst = `${presetNamn}, ${mål}, ${seats} plassar`;
+            if (tak !== Infinity) romTekst += `, maks ${tak}`;
+            if (ingenAleineToggle.checked) romTekst += ', ingen åleine';
             $('sum-rom').textContent = romTekst;
 
             const utan = students.length - Object.keys(assignment).length;
-            const lagra = classNameInput.value.trim();
-            let klasse = students.length === 0 ? 'Ingen elevar enno'
-                       : `${students.length} ${students.length === 1 ? 'elev' : 'elevar'}`;
-            if (lagra) klasse += ` · ${lagra}`;
+            const klasse = students.length === 0 ? 'Ingen elevar enno'
+                         : `${students.length} ${students.length === 1 ? 'elev' : 'elevar'}`;
             $('sum-klasse').innerHTML = utan > 0
-                ? `${klasse} · <span class="warn">${utan} utan plass</span>`
+                ? `${klasse}, <span class="warn">${utan} utan plass</span>`
                 : klasse;
 
-            const brot = findViolations().length;
+            const brot = viols.length;
             let reglar = rules.length === 0 ? 'Ingen reglar'
                        : `${rules.length} ${rules.length === 1 ? 'regel' : 'reglar'}`;
+            // Kor mange naboar frå førre kart som sit saman no (ikkje når det ER førre kart)
+            const avoid = avoidSet();
+            if (avoid && mapHistory[0].key !== seatingKey(Object.entries(assignment))) {
+                const att = repeatCount(assignment, avoid);
+                reglar += att === 0 ? ', ingen naboar frå førre kart' : `, ${att} nabopar frå førre kart`;
+            }
             $('sum-reglar').innerHTML = brot > 0
-                ? `${reglar} · <span class="warn">${brot} brot</span>`
+                ? `${reglar}, <span class="warn">${brot} brot</span>`
                 : reglar;
         }
 
         function updateTitle() {
-            titleDisplay.textContent = titleInput.value.trim() || 'Klassekart';
-            dateDisplay.textContent = new Date().toLocaleDateString('nn-NO', { day: 'numeric', month: 'long', year: 'numeric' });
+            const klasse = classNameInput.value.trim();
+            const standard = klasse ? `Klassekart ${klasse}` : 'Klassekart';
+            titleInput.placeholder = standard;
+            titleDisplay.textContent = titleInput.value.trim() || standard;
+            dateDisplay.textContent = fmtDate(mapDate);
         }
 
-        function renderMap() {
+        const WALL_NAMES = { top: 'framme', right: 'høgre vegg', bottom: 'bak', left: 'venstre vegg' };
+        const POS_NAMES = { start: 'fyrst', mid: 'midt på', end: 'sist' };
+
+        // Same geometri som dørene i computeLayout
+        function dorRect(wall, pos, roomW, roomH) {
+            const dLen = 74, dThick = 16;
+            const frac = pos === 'start' ? 0.12 : pos === 'mid' ? 0.5 : 0.88;
+            return (wall === 'top' || wall === 'bottom')
+                ? { x: roomW * frac - dLen / 2, y: wall === 'top' ? 2 : roomH - dThick - 2, w: dLen, h: dThick }
+                : { x: wall === 'left' ? 2 : roomW - dThick - 2, y: roomH * frac - dLen / 2, w: dThick, h: dLen };
+        }
+
+        function toggleDoor(wall, pos) {
+            const dors = [[dorWallSelect, dorPosSelect], [dor2WallSelect, dor2PosSelect]];
+            const hit = dors.find(([w, p]) => w.value === wall && p.value === pos);
+            if (hit) {
+                hit[0].value = 'none';
+            } else {
+                let free = dors.find(([w]) => w.value === 'none');
+                if (!free) {
+                    // Båe dørene er i bruk: den eldste gjev plass
+                    dors[0][0].value = dors[1][0].value;
+                    dors[0][1].value = dors[1][1].value;
+                    free = dors[1];
+                }
+                free[0].value = wall;
+                free[1].value = pos;
+            }
+            renderAll();
+        }
+
+        // Set inn eller fjern tavla på ein vegg. Eit rom kan ha fleire tavler.
+        function toggleTavle(wall) {
+            tavler = tavler.includes(wall) ? tavler.filter(w => w !== wall) : WALLS.filter(w => w === wall || tavler.includes(w));
+            renderAll();
+        }
+
+        function asButton(el, label, onActivate) {
+            el.tabIndex = 0;
+            el.setAttribute('role', 'button');
+            el.setAttribute('aria-label', label);
+            el.addEventListener('keydown', e => {
+                if (e.key !== 'Enter' && e.key !== ' ') return;
+                e.preventDefault();
+                onActivate();
+            });
+        }
+
+        function renderMap(viols = findViolations()) {
             layout = computeLayout();
+            // Kartet blir bygd på nytt kvar gong. Hugs kva som hadde tastaturfokus.
+            const active = document.activeElement;
+            const focusKey = active && mapRoom.contains(active) ? active.dataset.focusKey : null;
+
             let scale;
             if (printFit) {
                 // Fyll utskriftssida: skaler etter både breidd og høgd
                 scale = Math.min(printFit.w / layout.roomW, printFit.h / layout.roomH);
-                mapRoom.style.width = `${layout.roomW * scale}px`;
             } else {
                 mapRoom.style.width = '';
-                const availW = mapRoom.clientWidth || mapRoom.parentElement.clientWidth - 32;
+                const availW = (mapRoom.clientWidth || mapRoom.parentElement.clientWidth - 32);
                 scale = availW / layout.roomW;
+                // Ved sida av innstillingane skal heile kartet vere synleg utan rulling.
+                // Nedre grense, slik at namna aldri blir uleselege i store rom.
+                if (window.matchMedia('(min-width: 1000px)').matches) {
+                    const top = mapRoom.getBoundingClientRect().top + window.scrollY;
+                    const availH = window.innerHeight - top - 30;
+                    scale = Math.min(scale, Math.max(availH / layout.roomH, 0.62));
+                }
             }
-            mapRoom.style.height = `${layout.roomH * scale}px`;
+            // +6: veggene (3 px på kvar side) ligg innanfor måla
+            mapRoom.style.width = `${layout.roomW * scale + 6}px`;
+            mapRoom.style.height = `${layout.roomH * scale + 6}px`;
             mapRoom.innerHTML = '';
 
-            const viols = findViolations();
             const violSeats = new Set(viols.flatMap(v => v.seats));
-            const editing = editMode !== 'off';
+            const crossing = isCrossMode();
+            const moving = editMode === 'move';
 
-            // Tavle og dør
-            const tavleDiv = document.createElement('div');
-            tavleDiv.className = 'room-fixture fixture-tavle';
-            positionEl(tavleDiv, layout.tavle, scale);
-            tavleDiv.textContent = 'TAVLE';
-            if (layout.tavle.vertical) { tavleDiv.style.writingMode = 'vertical-rl'; }
-            mapRoom.appendChild(tavleDiv);
+            // Tavler og dører
+            layout.tavler.forEach(tavle => {
+                const tavleDiv = document.createElement('div');
+                tavleDiv.className = 'room-fixture fixture-tavle';
+                positionEl(tavleDiv, tavle, scale);
+                tavleDiv.textContent = 'TAVLE';
+                if (tavle.vertical) { tavleDiv.style.writingMode = 'vertical-rl'; }
+                if (editMode === 'dor') {
+                    // Klikk på ei tavle tek ho bort. Nye set du inn med knappane over kartet.
+                    tavleDiv.classList.add('clickable');
+                    tavleDiv.dataset.focusKey = `tavle-${tavle.side}`;
+                    tavleDiv.addEventListener('click', () => toggleTavle(tavle.side));
+                    asButton(tavleDiv, `Tavle, ${WALL_NAMES[tavle.side]}. Trykk for å fjerne ho.`, () => toggleTavle(tavle.side));
+                }
+                mapRoom.appendChild(tavleDiv);
+            });
 
             layout.dors.forEach(dor => {
                 const dorDiv = document.createElement('div');
@@ -2077,21 +2790,41 @@
                 mapRoom.appendChild(dorDiv);
             });
 
+            // «Tavle og dører»: tolv moglege dørplassar langs veggene
+            if (editMode === 'dor') {
+                const har = (wall, pos) => (dorWallSelect.value === wall && dorPosSelect.value === pos)
+                                        || (dor2WallSelect.value === wall && dor2PosSelect.value === pos);
+                WALLS.forEach(wall => ['start', 'mid', 'end'].forEach(pos => {
+                    const slot = document.createElement('div');
+                    const on = har(wall, pos);
+                    slot.className = 'dor-slot' + (on ? ' on' : '');
+                    slot.dataset.focusKey = `dor-${wall}-${pos}`;
+                    positionEl(slot, dorRect(wall, pos, layout.roomW, layout.roomH), scale);
+                    slot.addEventListener('click', () => toggleDoor(wall, pos));
+                    asButton(slot, `${on ? 'Fjern dør' : 'Set inn dør'}: ${WALL_NAMES[wall]}, ${POS_NAMES[pos]}`, () => toggleDoor(wall, pos));
+                    mapRoom.appendChild(slot);
+                }));
+            }
+
             // Bord
             layout.seats.forEach(seat => {
                 const isDisabled = disabledSeats.has(seat.id);
-                if (isDisabled && !editing) return;
+                if (isDisabled && !crossing) return;
                 const div = document.createElement('div');
                 div.className = 'desk';
                 positionEl(div, seat, scale);
                 div.dataset.seatId = seat.id;
+                div.dataset.focusKey = seat.id;
                 div.style.fontSize = `${Math.max(8, Math.min(15, seat.w * scale * 0.145))}px`;
 
                 const stuId = assignment[seat.id];
+                let label = 'Ledig plass';
+                let isSelected = selected && selected.kind === 'seat' && selected.id === seat.id;
                 if (isDisabled) {
                     div.classList.add('disabled');
+                    label = 'Utkryssa plass';
                 } else if (stuId !== undefined) {
-                    const stu = students.find(s => s.id === stuId);
+                    const stu = stuMap.get(stuId);
                     const showLast = showLastToggle.checked;
                     const fn = document.createElement('span');
                     fn.className = 'fn';
@@ -2103,19 +2836,23 @@
                         ln.textContent = stu.lastName;
                         div.appendChild(ln);
                     }
-                    div.draggable = !editing;
+                    div.draggable = moving;
+                    label = fullName(stu);
+                    if (editMode === 'rule' && ruleSel.has(stuId)) isSelected = true;
                 } else {
                     div.classList.add('empty');
                 }
-                if (violSeats.has(seat.id)) div.classList.add('viol');
-                if (selected && selected.kind === 'seat' && selected.id === seat.id) div.classList.add('selected');
+                if (violSeats.has(seat.id)) { div.classList.add('viol'); label += ', bryt ein regel'; }
+                if (isSelected) div.classList.add('selected');
+                asButton(div, label, () => onSeatClick(seat.id));
+                div.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
 
                 div.addEventListener('click', () => onSeatClick(seat.id));
                 div.addEventListener('dragstart', e => {
-                    if (editing || assignment[seat.id] === undefined) { e.preventDefault(); return; }
+                    if (!moving || assignment[seat.id] === undefined) { e.preventDefault(); return; }
                     e.dataTransfer.setData('text/plain', JSON.stringify({ kind: 'seat', id: seat.id }));
                 });
-                div.addEventListener('dragover', e => { if (!editing && !isDisabled) { e.preventDefault(); div.classList.add('dragover'); } });
+                div.addEventListener('dragover', e => { if (moving && !isDisabled) { e.preventDefault(); div.classList.add('dragover'); } });
                 div.addEventListener('dragleave', () => div.classList.remove('dragover'));
                 div.addEventListener('drop', e => {
                     e.preventDefault();
@@ -2127,6 +2864,11 @@
                 });
                 mapRoom.appendChild(div);
             });
+
+            if (focusKey) {
+                const again = [...mapRoom.children].find(el => el.dataset.focusKey === focusKey);
+                if (again) again.focus({ preventScroll: true });
+            }
         }
 
         function positionEl(el, rect, scale) {
@@ -2149,8 +2891,11 @@
                 const chip = document.createElement('span');
                 chip.className = 'tray-chip';
                 chip.textContent = stu.formattedName;
-                if (selected && selected.kind === 'tray' && selected.id === stu.id) chip.classList.add('selected');
+                const isSelected = selected && selected.kind === 'tray' && selected.id === stu.id;
+                if (isSelected) chip.classList.add('selected');
                 chip.draggable = true;
+                asButton(chip, `${fullName(stu)}, utan plass`, () => onTrayClick(stu.id));
+                chip.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
                 chip.addEventListener('click', () => onTrayClick(stu.id));
                 chip.addEventListener('dragstart', e => {
                     e.dataTransfer.setData('text/plain', JSON.stringify({ kind: 'tray', id: stu.id }));
@@ -2159,8 +2904,7 @@
             });
         }
 
-        function renderViolations() {
-            const viols = findViolations();
+        function renderViolations(viols = findViolations()) {
             violationsEl.innerHTML = '';
             viols.forEach(v => {
                 const div = document.createElement('div');
@@ -2179,7 +2923,8 @@
         }
 
         function onSeatClick(seatId) {
-            if (editMode !== 'off') {
+            if (editMode === 'dor') return;
+            if (isCrossMode()) {
                 const ids = editMode === 'unit'
                     ? layout.seats.filter(s => unitOf(s.id) === unitOf(seatId)).map(s => s.id)
                     : [seatId];
@@ -2197,6 +2942,14 @@
                 return;
             }
             if (disabledSeats.has(seatId)) return;
+            if (editMode === 'rule') {
+                // Samle elevar til ein regel
+                const stu = assignment[seatId];
+                if (stu === undefined) return;
+                if (ruleSel.has(stu)) ruleSel.delete(stu); else ruleSel.add(stu);
+                renderAll();
+                return;
+            }
             if (!selected) {
                 if (assignment[seatId] !== undefined) { selected = { kind: 'seat', id: seatId }; renderAll(); }
                 return;
@@ -2206,17 +2959,15 @@
         }
 
         function onTrayClick(stuId) {
-            // Å velje ein elev utan plass er ei plassering, ikkje bordredigering
-            if (editMode !== 'off') { setEditMode('off'); }
+            // Å velje ein elev utan plass er ei plassering
+            if (editMode !== 'move') { setEditMode('move', false); }
             if (!selected) { selected = { kind: 'tray', id: stuId }; renderAll(); return; }
             if (selected.kind === 'tray' && selected.id === stuId) { selected = null; renderAll(); return; }
             if (selected.kind === 'seat') {
-                // Elev frå bord byter med elev i lista
+                // Elev frå bord byter med elev i lista: den som sat der, hamnar i lista
                 snapshot();
                 manualEdits = true;
-                const seatStu = assignment[selected.id];
                 assignment[selected.id] = stuId;
-                void seatStu; // den andre hamnar automatisk i lista
                 selected = null;
                 renderAll();
                 return;
@@ -2226,6 +2977,7 @@
         }
 
         function moveStudent(src, dst) {
+            if (editMode !== 'move' || disabledSeats.has(dst.id)) { selected = null; renderAll(); return; }
             snapshot();
             manualEdits = true;
             if (src.kind === 'seat' && dst.kind === 'seat') {
@@ -2251,25 +3003,34 @@
             canvas.width = targetW;
             canvas.height = Math.round(L.roomH * scale + 2 * margin + titleBand);
             const ctx = canvas.getContext('2d');
+            // PNG-en er alltid lys (Lektorodd Fjord, lys modus), same kva modus skjermen står i
+            const C = {
+                bg: '#FFFFFF', ink: '#1E2A2E', inkStrong: '#0E1B1F', muted: '#5A6870',
+                border: '#C9CFD3', deskEmpty: '#C9CFD3', deskBorder: '#5A6870',
+                tavle: '#0E1F22', tavleText: '#EFF3F5', sand: '#F4EFE6',
+            };
+            const DISPLAY = `'Figtree', 'Inter', sans-serif`;
+            const SANS = `'Inter', 'Segoe UI', sans-serif`;
+            const MONO = `'IBM Plex Mono', ui-monospace, monospace`;
 
-            ctx.fillStyle = '#F6F1E6';
+            ctx.fillStyle = C.bg;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
             // Tittel og dato
-            ctx.fillStyle = '#15202B';
-            ctx.font = `600 46px 'Space Grotesk', sans-serif`;
+            ctx.fillStyle = C.inkStrong;
+            ctx.font = `700 46px ${DISPLAY}`;
             ctx.textBaseline = 'top';
             ctx.fillText(titleDisplay.textContent, margin, 34);
-            ctx.fillStyle = '#6B6F77';
-            ctx.font = `400 24px 'JetBrains Mono', monospace`;
+            ctx.fillStyle = C.muted;
+            ctx.font = `400 24px ${MONO}`;
             ctx.fillText(dateDisplay.textContent, margin, 92);
 
             const ox = margin, oy = margin + titleBand;
 
             // Romvegger + golv
-            ctx.fillStyle = '#FCFAF4';
+            ctx.fillStyle = C.bg;
             ctx.fillRect(ox, oy, L.roomW * scale, L.roomH * scale);
-            ctx.strokeStyle = '#15202B';
+            ctx.strokeStyle = C.inkStrong;
             ctx.lineWidth = 5;
             ctx.strokeRect(ox, oy, L.roomW * scale, L.roomH * scale);
 
@@ -2285,7 +3046,7 @@
             const labelIn = (rect, text, color, vertical) => {
                 ctx.save();
                 ctx.fillStyle = color;
-                ctx.font = `600 ${Math.min(22, rect.h * 0.6, rect.w * 0.6)}px 'Space Grotesk', sans-serif`;
+                ctx.font = `600 ${Math.min(22, rect.h * 0.6, rect.w * 0.6)}px ${DISPLAY}`;
                 ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
                 ctx.translate(rect.x + rect.w / 2, rect.y + rect.h / 2);
                 if (vertical) ctx.rotate(-Math.PI / 2);
@@ -2293,35 +3054,37 @@
                 ctx.restore();
             };
 
-            const tRect = drawRect(L.tavle, '#15202B', '#15202B', 4);
-            labelIn(tRect, 'TAVLE', '#98D3B4', L.tavle.vertical);
+            L.tavler.forEach(tavle => {
+                const tRect = drawRect(tavle, C.tavle, C.tavle, 4);
+                labelIn(tRect, 'TAVLE', C.tavleText, tavle.vertical);
+            });
             L.dors.forEach(dor => {
-                const dRect = drawRect(dor, '#EBDDC3', '#C9B282', 3);
-                labelIn(dRect, 'DØR', '#7A5C2E', dor.vertical);
+                const dRect = drawRect(dor, C.sand, C.deskBorder, 3);
+                labelIn(dRect, 'DØR', C.ink, dor.vertical);
             });
 
             // Bord
             L.seats.forEach(seat => {
                 if (disabledSeats.has(seat.id)) return;
                 const stuId = assignment[seat.id];
-                const r = drawRect(seat, stuId !== undefined ? '#ffffff' : '#FCFAF4', stuId !== undefined ? '#55606B' : '#C9C2B2', 6);
+                const r = drawRect(seat, C.bg, stuId !== undefined ? C.deskBorder : C.deskEmpty, 6);
                 if (stuId === undefined) return;
-                const stu = students.find(s => s.id === stuId);
+                const stu = stuMap.get(stuId);
                 ctx.textAlign = 'center';
-                ctx.fillStyle = '#1F2933';
+                ctx.fillStyle = C.inkStrong;
                 const showLast = showLastToggle.checked;
                 const line1 = showLast ? stu.firstName : stu.firstName + (stu.shortLast ? ` ${stu.shortLast}` : '');
                 const line2 = showLast ? (stu.lastName || '') : '';
                 let fs = r.h * 0.3;
-                ctx.font = `600 ${fs}px 'Source Sans 3', sans-serif`;
-                while (ctx.measureText(line1).width > r.w - 12 && fs > 9) { fs -= 1; ctx.font = `600 ${fs}px 'Source Sans 3', sans-serif`; }
+                ctx.font = `600 ${fs}px ${SANS}`;
+                while (ctx.measureText(line1).width > r.w - 12 && fs > 9) { fs -= 1; ctx.font = `600 ${fs}px ${SANS}`; }
                 if (line2) {
                     ctx.textBaseline = 'alphabetic';
                     ctx.fillText(line1, r.x + r.w / 2, r.y + r.h / 2 - 4);
-                    ctx.fillStyle = '#6B6F77';
+                    ctx.fillStyle = C.muted;
                     let fs2 = fs * 0.82;
-                    ctx.font = `400 ${fs2}px 'Source Sans 3', sans-serif`;
-                    while (ctx.measureText(line2).width > r.w - 12 && fs2 > 8) { fs2 -= 1; ctx.font = `400 ${fs2}px 'Source Sans 3', sans-serif`; }
+                    ctx.font = `400 ${fs2}px ${SANS}`;
+                    while (ctx.measureText(line2).width > r.w - 12 && fs2 > 8) { fs2 -= 1; ctx.font = `400 ${fs2}px ${SANS}`; }
                     ctx.textBaseline = 'top';
                     ctx.fillText(line2, r.x + r.w / 2, r.y + r.h / 2 + 2);
                 } else {
@@ -2339,10 +3102,14 @@
 
 
         // ---------- Angre ----------
-        // Held på plassering og utkryssa bord. Endringar i sjølve elevlista
-        // tømmer historikken, sidan ei angring då kunne peike på elevar som er borte.
+        // Held på plassering, utkryssa bord og rominnstillingar. Endringar i sjølve
+        // elevlista tømmer historikken, sidan ei angring då kunne peike på elevar som er borte.
         function snapshot() {
-            undoStack.push({ assignment: Object.assign({}, assignment), disabled: [...disabledSeats] });
+            undoStack.push({
+                assignment: Object.assign({}, assignment),
+                disabled: [...disabledSeats],
+                room: lastRoom || readRoom()
+            });
             if (undoStack.length > 20) undoStack.shift();
             updateUndoButton();
         }
@@ -2350,9 +3117,12 @@
         function undo() {
             const prev = undoStack.pop();
             if (!prev) return;
+            clearTimeout(customTimer);
+            applyRoom(prev.room);
             assignment = prev.assignment;
             disabledSeats = new Set(prev.disabled);
             selected = null;
+            ruleSel.clear();
             updateUndoButton();
             renderAll();
         }
@@ -2376,36 +3146,36 @@
         });
 
         // ---------- Kom i gang ----------
+        // Hjelpa opnar seg berre når læraren ber om ho («?»-knappen).
         const helpDialog = $('help-dialog');
         $('help-guide-link').href = GUIDE_URL;
-        $('help-button').addEventListener('click', () => openHelp());
-        $('help-close').addEventListener('click', () => helpDialog.close());
-
-        function openHelp() {
+        $('help-button').addEventListener('click', () => {
             if (typeof helpDialog.showModal === 'function') helpDialog.showModal();
             else helpDialog.setAttribute('open', '');
-        }
-
-        // Vis av seg sjølv fyrste gongen — men berre om vi faktisk kan hugse
-        // at brukaren har sett han, elles ville han dukka opp kvar einaste gong.
-        function maybeShowHelpOnFirstVisit() {
-            let seen = null, canRemember = false;
-            try {
-                seen = localStorage.getItem(SEEN_KEY);
-                localStorage.setItem(SEEN_KEY, seen === null ? 'nei' : seen);
-                canRemember = true;
-            } catch (e) { canRemember = false; }
-            if (!canRemember || seen === 'ja') return;
-            openHelp();
-        }
-        helpDialog.addEventListener('close', () => {
-            try { localStorage.setItem(SEEN_KEY, 'ja'); } catch (e) { /* lagring blokkert */ }
         });
+        $('help-close').addEventListener('click', () => helpDialog.close());
 
+        // ---------- Oppstart ----------
         updateInputUI();
         refreshSavedLists();
-        editHint.textContent = '💡 Dra ein elev til eit anna bord, eller klikk på to bord for å byte plass.';
-        maybeShowHelpOnFirstVisit();
+        refreshHistorySelect();
+        setEditMode('move', false);
+        // Hent inn att økta frå sist, om ho finst
+        restoreSession();
+
+        // ---------- Dette er nytt ----------
+        // Blir vist éin gong til dei som har brukt appen før denne versjonen
+        // (dei har lagra klassar eller har sett den gamle hjelpa). Nye brukarar ser han aldri.
+        const NEWS_KEY = 'klassekart.sett-nytt';
+        const newsDialog = $('news-dialog');
+        $('news-guide-link').href = GUIDE_URL;
+        $('news-close').addEventListener('click', () => newsDialog.close());
+        try {
+            const sett = localStorage.getItem(NEWS_KEY);
+            const bruktFør = localStorage.getItem(STORE_KEY) !== null || localStorage.getItem('klassekart.sett-guide') !== null;
+            localStorage.setItem(NEWS_KEY, '2026-12');
+            if (sett === null && bruktFør && typeof newsDialog.showModal === 'function') newsDialog.showModal();
+        } catch (e) { /* lagring blokkert: ingen melding */ }
     </script>
 </body>
 </html>
